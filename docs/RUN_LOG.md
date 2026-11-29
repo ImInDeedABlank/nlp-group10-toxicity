@@ -101,20 +101,24 @@ python submission/build_zip.py           -> 60 files, 8.1 MB
 Word page count (ComputeStatistics)      -> report 8 pages, appendix 4 pages
 ```
 
-Evidence audit (`evidence-kit/scripts/contrib_audit.py`, run on the same tree):
-**25 commits from 3 git authors** (Ammar 18, Mahdi 4, Saleh 3), **3 branches**
-(`main`, `feat/tfidf-mahdi`, `feat/data-saleh`), **2 merge commits**;
-**7 of 11 checks pass**. Failing checks: no three authors with commits on
-separate days (0 of 3), work not spread over five or more days (1 active day),
-two commits dump more than 25 files or 2000 lines (`606289c`, `f972862`), and no
-`Co-authored-by` trailers.
+Evidence audit (`evidence-kit/scripts/contrib_audit.py`, run after these rebuild
+commits): **27 commits from 3 git authors** (Ammar 20, Mahdi 4, Saleh 3; 25 at the
+PR-merge HEAD), **3 branches** (`main`, `feat/tfidf-mahdi`, `feat/data-saleh`),
+**2 merge commits**; **7 of 11 checks pass**. Failing checks: no three authors
+with commits on separate days (0 of 3), work not spread over five or more days
+(1 active day), two commits dump more than 25 files or 2000 lines (`606289c`,
+`f972862`), and no `Co-authored-by` trailers.
 
 Fresh clone of the pushed `main` (temp dir, 68 tracked files, no `data/`):
 
 ```
 python tests/test_metrics.py    -> OK test_metrics
-python tests/test_tfidf.py      -> OK test_tfidf
 python tests/test_inference.py  -> OK test_inference
+python tests/test_tfidf.py      -> FAILS without the dataset (needs `python -m src.data` first):
+  FileNotFoundError: processed split not found: .../data/processed/train.parquet
+  (the synthetic-data sections pass; the closing --mode fit refit at
+   tests/test_tfidf.py:218 loads the real train split, so the `OK test_tfidf`
+   line in Test 1 above only holds once data/processed exists)
 python -m src.bert_frozen --npz results/predictions/final_bert.npz --out results/bert_test.json
   matched=True, max |diff| 0.0000, dev macro-F1 0.6866
 python -m src.evaluate --tfidf results/tfidf_test.json --bert results/bert_test.json --out results/final_test.json
