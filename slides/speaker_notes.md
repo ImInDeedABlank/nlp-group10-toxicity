@@ -2,9 +2,9 @@
 
 **Deck:** `slides/Group10_Slides.pptx` — exactly 8 slides, 16:9 white theme.
 **Talk:** multi-label toxicity classification on Jigsaw Wikipedia talk comments.
-**Clock:** the eight slide talks below sum to **12:00** exactly. The live Try-it demo runs *after* slide 8 and is not counted in the 12 minutes.
+**Clock:** the eight slide talks below sum to **12:00** exactly, and that total **includes** the live Try-it demo: it is part of slide 8's 1:15 (about 0:30 takeaway + about 0:30 demo).
 
-## 1. Timing plan (sums to 12 minutes)
+## 1. Timing plan (sums to 12 minutes, demo included)
 
 | # | Slide | Speaker | Duration | Running total |
 |---|---|---|---:|---:|
@@ -17,11 +17,11 @@
 | 7 | Error analysis: what the models get wrong | Ammar Bunajmah | 1:30 | 10:45 |
 | 8 | Takeaway and live demo | Ammar Bunajmah | 1:15 | 12:00 |
 
-**Total: 12:00.** Saleh Alnabbat 3:30 · Mahdi Alkhamis 4:00 · Ammar Bunajmah 4:30. Every member speaks.
+**Total: 12:00**, which **includes** the live demo inside slide 8 (about 0:30 takeaway + about 0:30 demo, inside that slide's 1:15). Saleh Alnabbat 3:30 · Mahdi Alkhamis 4:00 · Ammar Bunajmah 4:30. Every member speaks.
 
 ## 2. Numbers we are allowed to quote
 
-Every performance number below is read at build time from `results/final_test.json`; the data facts are the ones the brief allows and are read from `data/stats.json`, `results/bert_test.json` and `tests/test_data.py`. Nothing is quoted from a terminal log, and no other metric, probability or row count appears in the talk.
+Every performance number below is read at build time from `results/final_test.json`, except the slide-7 error-case probabilities, which are pinned to `results/errors.md`; the data facts are the ones the brief allows and are read from `data/stats.json`, `results/bert_test.json` and `tests/test_data.py`. Nothing is quoted from a terminal log, and no other metric, probability or row count appears in the talk.
 
 | Number | Source |
 |---|---|
@@ -29,7 +29,8 @@ Every performance number below is read at build time from `results/final_test.js
 | subset accuracy: 0.8708 (Method 1) / 0.8686 (Method 2) | `results/final_test.json → methods.*.metrics.accuracy` |
 | micro-F1: 0.6365 (Method 1) / 0.6572 (Method 2) | `results/final_test.json → methods.*.metrics.micro_f1` |
 | mean ROC-AUC: 0.9746 (Method 1) / 0.9845 (Method 2) | `results/final_test.json → methods.*.metrics.mean_roc_auc` |
-| per-label F1 changes, Method 2 − Method 1: identity_hate +0.085, severe_toxic +0.067, obscene −0.023, threat +0.001 | `results/final_test.json → methods.*.metrics.per_label.*.f1 (3 dp); cross-checked against per_label_delta` |
+| per-label F1 changes, Method 2 − Method 1: identity_hate +0.086, severe_toxic +0.067, obscene −0.023, threat +0.001 | `results/final_test.json → methods.*.metrics.per_label.*.f1 (rounded once at 3 dp); cross-checked against per_label_delta` |
+| error-case probabilities on slide 7: Case 10 threat 0.0048 (DistilBERT) / 0.0057 (TF-IDF), TF-IDF obscene 0.3709; Case 9 DistilBERT toxic 0.8931 and threat 0.7509, TF-IDF toxic 0.6510 and threat 0.0557 | `results/errors.md → Case 10 and Case 9 per-label probability tables; cross-checked against docs/errors/saleh.md and docs/errors/ammar.md` |
 | n = 63,928 test rows | `results/final_test.json → n (and methods.*.metrics.n)` |
 | 15,930 dev rows — thresholds tuned on dev | `results/bert_test.json → config.original_run_config.n_dev; data/stats.json → split.dev_rows` |
 | 143,364 train rows | `results/bert_test.json → config.original_run_config.n_train; data/stats.json → split.train_rows` |
@@ -113,13 +114,13 @@ Every performance number below is read at build time from `results/final_test.js
 
 **Speaker:** Ammar Bunajmah  ·  **Duration:** 1:45  ·  **Cumulative after this slide:** 9:15
 
-**Key sentence (must be said):** “Method 2 gains most where positives are rarest — identity_hate +0.085 and severe_toxic +0.067 — while Method 1 keeps a small precision-driven edge on obscene.”
+**Key sentence (must be said):** “Method 2 gains most where positives are rarest — identity_hate +0.086 and severe_toxic +0.067 — while Method 1 keeps a small precision-driven edge on obscene.”
 
-**Numbers on this slide:** identity_hate F1 Δ +0.085, severe_toxic F1 Δ +0.067, obscene F1 Δ −0.023, threat F1 Δ +0.001
+**Numbers on this slide:** identity_hate F1 Δ +0.086, severe_toxic F1 Δ +0.067, obscene F1 Δ −0.023, threat F1 Δ +0.001
 
 **Script (spoken):**
 
-> Macro-F1 hides a lot, so let us open it up. The overall gap is not spread evenly across the six labels. Method 2 gains most where positives are rarest. On identity_hate it gains 0.085 F1, and almost all of that is recall: Method 1 misses far more identity_hate positives than Method 2 does. On severe_toxic it gains 0.067 F1, again the rare-positive label where the lexical baseline has the least evidence per class. Method 1 keeps one label: obscene, by 0.023 F1, and that gain is driven by precision. That makes sense, because profanity is largely a lexical phenomenon. The bag-of-words model fires on the word, while the transformer also sees the word being quoted or discussed, so it produces more false positives. threat is a near-tie at 0.001, and it is the weakest label for both methods: indirect phrasing means neither representation resolves it. The ROC curves on the right make the same point without any threshold: ranking quality is better for Method 2 on most labels, and the two curves are closest on obscene and threat.
+> Macro-F1 hides a lot, so let us open it up. The overall gap is not spread evenly across the six labels. Method 2 gains most where positives are rarest. On identity_hate it gains 0.086 F1, and almost all of that is recall: Method 1 misses far more identity_hate positives than Method 2 does. On severe_toxic it gains 0.067 F1, again the rare-positive label where the lexical baseline has the least evidence per class. Method 1 keeps one label: obscene, by 0.023 F1, and that gain is driven by precision. That makes sense, because profanity is largely a lexical phenomenon. The bag-of-words model fires on the word, while the transformer also sees the word being quoted or discussed, so it produces more false positives. threat is a near-tie at 0.001, and it is the weakest label for both methods: indirect phrasing means neither representation resolves it. The ROC curves on the right make the same point without any threshold: ranking quality is better for Method 2 on most labels, and the two curves are closest on obscene and threat.
 
 **Cue:** Point at the delta table, then at the ROC curves when you say “without any threshold”.
 
@@ -127,15 +128,15 @@ Every performance number below is read at build time from `results/final_test.js
 
 **Speaker:** Ammar Bunajmah  ·  **Duration:** 1:30  ·  **Cumulative after this slide:** 10:45
 
-**Key sentence (must be said):** “The errors cluster in quoted or figurative abuse, indirect threats and ambiguous gold labels — not in one single model weakness.”
+**Key sentence (must be said):** “Both cases are threat errors: an indirect threat that both methods miss, and a figurative “kill” that Method 2 over-reads — the same label failing in opposite directions.”
 
-**Numbers on this slide:** none (title / no numbers)
+**Numbers on this slide:** Case 10: threat 0.0048 BERT / 0.0057 TF-IDF; TF-IDF obscene 0.3709, Case 9: BERT toxic 0.8931, threat 0.7509; TF-IDF toxic 0.6510, threat 0.0557
 
 **Script (spoken):**
 
-> Numbers only get us so far, so here are two real test cases from our error export. First, a false positive on threat. The comment, redacted, says: “I want to kill you off my Screen Name.” It is a frustrated message about a pop-up on a website, not a real threat, and the gold label set is empty. Method 1 flags toxic only; Method 2 flags toxic and threat. The word “kill” is there, but the context is figurative, and that is exactly the kind of case the lexical model avoids and the contextual model over-reads. Second, a shared false negative. This comment is a historical remark about voting, and the gold data labels it identity_hate. Both methods predict no label at all, with very low identity_hate probabilities. Our reading is that this is label noise rather than a model failure: the comment does not obviously attack a group. Across the export, the errors cluster in three places: quoted or figurative abuse, indirect threats, and genuinely ambiguous gold labels. That is also why we do not claim the rare-label scores are stable; a handful of decisions can move them.
+> Numbers only get us so far, so here are two real test cases from our error export, both on threat, the rarest label. Case 10 is a shared false negative. The comment is generic advice: if someone is arguing a fact, smack them upside the head and call them an idiot. The gold labels are toxic, threat and insult. Both methods miss threat: DistilBERT puts it at 0.0048 and TF-IDF at 0.0057, far below either method's threat threshold, so this is a representation failure, not a tuning mistake. TF-IDF also fires obscene at 0.3709, an extra false positive. The violence is an idiom inside a conditional, so both models read the row as name-calling rather than as an endorsement of violence. Case 9 is a Method 2 false positive. The comment says I want to kill you off my Screen Name. The gold label set is empty: the anger is aimed at a pop-up that interferes with the space bar, not at a person. DistilBERT fires toxic at 0.8931 and threat at 0.7509, well above its threat threshold. TF-IDF also fires toxic at 0.6510 but keeps threat off at 0.0557. So the same label fails in opposite directions: the baseline under-reads an indirect threat, while the transformer over-reads a figurative kill. That is also why we do not claim the rare-label scores are stable; a handful of decisions can move them.
 
-**Cue:** Point at each case card as you introduce it; the confusion grid on the right is Method 2's.
+**Cue:** Point at Case 10 first, then Case 9; the confusion grid on the right is Method 2's.
 
 ### Slide 8 — Takeaway and live demo
 
@@ -143,15 +144,17 @@ Every performance number below is read at build time from `results/final_test.js
 
 **Key sentence (must be said):** “Under one frozen protocol, DistilBERT is the better system on macro-F1 and on the rare labels, while TF-IDF is slightly ahead on subset accuracy and far cheaper — and the demo is a saved Method 1 model, not a retrained one.”
 
-**Numbers on this slide:** macro-F1 0.5832 vs 0.5521, subset accuracy 0.8708 vs 0.8686, identity_hate +0.085, severe_toxic +0.067 F1, 32-row test overlap
+**Numbers on this slide:** macro-F1 0.5832 vs 0.5521, subset accuracy 0.8708 vs 0.8686, identity_hate +0.086, severe_toxic +0.067 F1, 32-row test overlap
 
 **Script (spoken):**
 
-> To conclude. Under one frozen split and one scoring protocol, the fine-tuned DistilBERT is the better system on macro-F1, 0.5832 against 0.5521, and it gains most on the rare labels that moderators care about: identity_hate plus 0.085 and severe_toxic plus 0.067. The TF-IDF baseline is slightly ahead on subset accuracy, 0.8708 against 0.8686, and it is far cheaper to run, so the honest reading is that the ranking depends on which error you care about. We are explicit about the limits: Method 2 is re-scored, not retrained; 32 test texts overlap the training pool; labels are noisy; and this is one split with no confidence intervals. Finally, the demo: Saleh will open the Try-it section of the notebook, which loads our saved TF-IDF model and classifies new comments live. If you type nothing, it shows a friendly message instead of a traceback. Thank you, and we are happy to take questions.
+> To conclude. Under one frozen split and one scoring protocol, the fine-tuned DistilBERT is the better system on macro-F1, 0.5832 against 0.5521, and it gains most on the rare labels that moderators care about: identity_hate plus 0.086 and severe_toxic plus 0.067. The TF-IDF baseline is slightly ahead on subset accuracy, 0.8708 against 0.8686, and it is far cheaper to run, so the honest reading is that the ranking depends on which error you care about. We are explicit about the limits: Method 2 is re-scored, not retrained; 32 test texts overlap the training pool; labels are noisy; and this is one split with no confidence intervals. Finally, the live demo is the last part of this slide's one minute fifteen: Saleh will open the Try-it section of the notebook, which loads our saved TF-IDF model and classifies new comments live. If you type nothing, it shows a friendly message instead of a traceback. Thank you, and we are happy to take questions.
 
-**Cue:** Finish the sentence, then hand over: “Saleh will drive the demo.” Do not describe BERT inference — the demo is Method 1 only.
+**Cue:** Spend about 0:30 on the takeaway, then hand over: “Saleh will drive the demo.” The demo runs about 0:30 and is inside this slide's 1:15. Do not describe BERT inference — the demo is Method 1 only.
 
-## 4. The live demo (after slide 8 — not counted in the 12 minutes)
+## 4. The live demo (inside slide 8 — counted in the 12 minutes)
+
+**When:** slide 8, “Takeaway and live demo”, 1:15 in total: about 0:30 of takeaway from Ammar, then about 0:30 of live demo driven by Saleh. The demo is part of the 12:00, not an extra slot after it.
 
 **Who:** Saleh Alnabbat, who built the Try-it section.
 

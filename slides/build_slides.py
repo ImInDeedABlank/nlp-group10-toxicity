@@ -12,11 +12,13 @@ Run it with the interpreter that has python-pptx 1.0.2 installed:
 Numbers policy
 --------------
 Every *performance* number written into the deck is read from
-``results/final_test.json`` (headline metrics, per-label F1 and n).  The task
-brief also allows the dataset facts requested on the data slide (143,364 /
-15,930 / 63,928, threat ~0.3%, the disclosed 32-row test/train overlap and the
-Method 2 provenance date); those are read from ``data/stats.json``,
-``results/bert_test.json`` and ``tests/test_data.py`` so they cannot drift.
+``results/final_test.json`` (headline metrics, per-label F1 and n).  The
+probability values quoted on the slide-7 error cards are checked against
+``results/errors.md`` at build time.  The task brief also allows the dataset
+facts requested on the data slide (143,364 / 15,930 / 63,928, threat ~0.3%, the
+disclosed 32-row test/train overlap and the Method 2 provenance date); those are
+read from ``data/stats.json``, ``results/bert_test.json`` and
+``tests/test_data.py`` so they cannot drift.
 The build asserts the expected values, so editing a result file without
 updating this deck fails loudly instead of printing a stale slide.
 
@@ -100,21 +102,28 @@ def load_numbers() -> dict:
         got = (f"{a:.4f}", f"{b:.4f}")
         assert got == expected[key], f"{key}: result files say {got}, deck expects {expected[key]}"
 
-    # Per-label F1 deltas (Method 2 - Method 1), computed from the 3-dp values
-    # that are displayed on the per-label slide, and pinned to the brief.
+    # Per-label F1 deltas (Method 2 - Method 1) from the full-precision F1
+    # values, rounded once at 3 dp for display, then pinned to the brief.  The
+    # rounding order matters for identity_hate: 0.5047 -> 0.5905 is +0.086 in
+    # final_test.json's per_label_delta, while subtracting the already-rounded
+    # 3-dp values would display one thousandth less.
     delta_expected = {
-        "identity_hate": ("0.085", "Method 2"),
+        "identity_hate": ("0.086", "Method 2"),
         "severe_toxic": ("0.067", "Method 2"),
         "obscene": ("-0.023", "Method 1"),
         "threat": ("0.001", "tie"),
     }
     deltas = {}
     for label, (_text, leader) in delta_expected.items():
-        a = round(m1["per_label"][label]["f1"], 3)
-        b = round(m2["per_label"][label]["f1"], 3)
-        delta = round(b - a, 3)
+        raw = m2["per_label"][label]["f1"] - m1["per_label"][label]["f1"]
+        delta = round(raw, 3)
         assert f"{delta:+.3f}" == f"{float(delta_expected[label][0]):+.3f}", (
             f"{label}: computed delta {delta:+.3f} does not match the brief"
+        )
+        # per_label_delta stores Method 1 - Method 2, so the sign is opposite.
+        pinned = round(-final["per_label_delta"][label]["f1"], 3)
+        assert pinned == delta, (
+            f"{label}: per_label_delta says {pinned:+.3f}, computed {delta:+.3f}"
         )
         deltas[label] = (delta, leader)
 
@@ -141,6 +150,38 @@ def load_numbers() -> dict:
 
     original_date = str(bert["config"]["original_created_at"])[:10]
     assert original_date == "2026-11-26"
+
+    # Slide 7 quotes two cases from the reproducible export.  Pin the ids, gold
+    # and predicted labels and every probability shown on the cards so a card
+    # cannot drift away from results/errors.md.
+    errors_md = (ROOT / "results" / "errors.md").read_text(encoding="utf-8")
+    for case_id, tokens in {
+        "a448568aa783a5d7": (
+            "- **gold labels:** `toxic`, `threat`, `insult`",
+            "- **predicted labels (frozen DistilBERT):** `toxic`, `insult`",
+            "- **predicted labels (TF-IDF + LR):** `toxic`, `obscene`, `insult`",
+            "0.0048",
+            "0.0057",
+            "0.3709",
+        ),
+        "cfa08645911b219b": (
+            "- **gold labels:** none",
+            "- **predicted labels (frozen DistilBERT):** `toxic`, `threat`",
+            "- **predicted labels (TF-IDF + LR):** `toxic`",
+            "0.7509",
+            "0.8931",
+            "0.6510",
+            "0.0557",
+        ),
+    }.items():
+        start = errors_md.find(case_id)
+        assert start != -1, f"results/errors.md is missing case {case_id}"
+        end = errors_md.find("\n## ", start)
+        block = errors_md[start:end if end != -1 else len(errors_md)]
+        for token in tokens:
+            assert token in block, (
+                f"case {case_id}: results/errors.md no longer contains {token!r}"
+            )
 
     return {
         "m1": m1,
@@ -676,7 +717,7 @@ def slide_per_label(prs, meta, nums):
     add_bullets(
         slide,
         [
-            "Method 2 wins the rare labels: identity_hate +0.085 and "
+            "Method 2 wins the rare labels: identity_hate +0.086 and "
             "severe_toxic +0.067 F1.",
             "Method 1 keeps obscene (\u22120.023) \u2014 profanity is mostly lexical, "
             "so precision drives the gap.",
@@ -716,26 +757,27 @@ def slide_errors(prs, meta):
         1.55,
         6.25,
         2.15,
-        "THREAT \u2014 FALSE POSITIVE",
-        "cfa08645911b219b",
-        "no labels",
-        "\u201cI want to kill you off my Screen Name.\u201d",
-        "Method 1 \u2192 toxic   \u00b7   Method 2 \u2192 toxic, threat",
-        "Why: figurative \u201ckill\u201d about a screen name \u2014 the transformer "
-        "over-reads the threat cue.",
+        "CASE 10 \u00b7 THREAT \u2014 SHARED FALSE NEGATIVE",
+        "a448568aa783a5d7",
+        "toxic, threat, insult",
+        "\u201c\u2026if someone is arguing a FACT, smack them upside the head\u2026\u201d",
+        "DistilBERT \u2192 toxic, insult   \u00b7   TF-IDF \u2192 toxic, obscene, insult",
+        "Why: both miss threat (0.0048 BERT, 0.0057 TF-IDF) \u2014 an idiom, not "
+        "a stated threat; TF-IDF also fires obscene at 0.3709.",
     )
     case_card(
         0.6,
         3.90,
         6.25,
         2.20,
-        "IDENTITY_HATE \u2014 FALSE NEGATIVE",
-        "09b17bd6616f7ec4",
-        "identity_hate",
-        "\u201cmostly true (some [group] voted in every state) but that happened around 1900\u2026\u201d",
-        "Method 1 \u2192 no labels   \u00b7   Method 2 \u2192 no labels",
-        "Why: a historical remark both models read as harmless \u2014 the gold label "
-        "looks noisy, so this is a shared miss.",
+        "CASE 9 \u00b7 THREAT \u2014 METHOD 2 FALSE POSITIVE",
+        "cfa08645911b219b",
+        "none",
+        "\u201cI want to kill you off my Screen Name.\u201d",
+        "DistilBERT \u2192 toxic 0.8931, threat 0.7509   \u00b7   "
+        "TF-IDF \u2192 toxic 0.6510, threat off 0.0557",
+        "Why: the \u201ckill you\u201d idiom is aimed at a pop-up, not a person "
+        "\u2014 the transformer over-reads it.",
     )
 
     add_picture_with_caption(
@@ -749,8 +791,7 @@ def slide_errors(prs, meta):
     tf = add_card(slide, 7.05, 5.55, 5.68, 0.85)
     add_para(
         tf,
-        "Pattern: quoted or figurative abuse  \u00b7  indirect threats  \u00b7  "
-        "ambiguous gold labels",
+        "Pattern: indirect threats missed  \u00b7  figurative \u201ckill\u201d over-read",
         size=11,
         color=INK,
         first=True,
@@ -768,7 +809,7 @@ def slide_conclusion(prs, meta):
             "0.9845 vs 0.9746.",
             "Method 1 ahead on subset accuracy 0.8708 vs 0.8686 \u2014 close enough "
             "to call a tie.",
-            "Gains concentrate on the rare labels: identity_hate +0.085 and "
+            "Gains concentrate on the rare labels: identity_hate +0.086 and "
             "severe_toxic +0.067 F1.",
             "Limits: Method 2 re-scored, 32-row test overlap, noisy labels, "
             "one split.",
@@ -781,7 +822,7 @@ def slide_conclusion(prs, meta):
         space_after=24,
     )
     tf = add_card(slide, 8.65, 1.65, 3.95, 2.65)
-    add_para(tf, "LIVE DEMO", size=13, color=ACCENT, bold=True, first=True)
+    add_para(tf, "LIVE DEMO \u2014 0:30, IN THIS SLIDE", size=13, color=ACCENT, bold=True, first=True)
     add_para(
         tf,
         "notebooks/Group10_NLP.ipynb \u2192 section 6, Try it",
@@ -805,7 +846,7 @@ def slide_conclusion(prs, meta):
         italic=True,
         space_before=8,
     )
-    add_para(tf, "Saleh drives the demo.", size=11, color=ACCENT, bold=True, space_before=9)
+    add_para(tf, "Saleh drives the demo \u2014 0:30.", size=11, color=ACCENT, bold=True, space_before=9)
     band = add_rect(slide, 0.6, 5.72, 12.13, 0.82, TINT, shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
     btf = band.text_frame
     btf.word_wrap = True
@@ -1011,20 +1052,20 @@ SLIDES = [
         speaker="Ammar Bunajmah",
         seconds=105,
         numbers=[
-            "identity_hate F1 \u0394 +0.085",
+            "identity_hate F1 \u0394 +0.086",
             "severe_toxic F1 \u0394 +0.067",
             "obscene F1 \u0394 \u22120.023",
             "threat F1 \u0394 +0.001",
         ],
         key=(
             "Method 2 gains most where positives are rarest \u2014 identity_hate "
-            "+0.085 and severe_toxic +0.067 \u2014 while Method 1 keeps a small "
+            "+0.086 and severe_toxic +0.067 \u2014 while Method 1 keeps a small "
             "precision-driven edge on obscene."
         ),
         script=(
             "Macro-F1 hides a lot, so let us open it up. The overall gap is not "
             "spread evenly across the six labels. Method 2 gains most where "
-            "positives are rarest. On identity_hate it gains 0.085 F1, and almost "
+            "positives are rarest. On identity_hate it gains 0.086 F1, and almost "
             "all of that is recall: Method 1 misses far more identity_hate "
             "positives than Method 2 does. On severe_toxic it gains 0.067 F1, "
             "again the rare-positive label where the lexical baseline has the "
@@ -1047,33 +1088,39 @@ SLIDES = [
         kicker="07  \u00b7  ERROR ANALYSIS",
         speaker="Ammar Bunajmah",
         seconds=90,
-        numbers=[],
+        numbers=[
+            "Case 10: threat 0.0048 BERT / 0.0057 TF-IDF; TF-IDF obscene 0.3709",
+            "Case 9: BERT toxic 0.8931, threat 0.7509; TF-IDF toxic 0.6510, threat 0.0557",
+        ],
         key=(
-            "The errors cluster in quoted or figurative abuse, indirect threats "
-            "and ambiguous gold labels \u2014 not in one single model weakness."
+            "Both cases are threat errors: an indirect threat that both methods "
+            "miss, and a figurative \u201ckill\u201d that Method 2 over-reads \u2014 "
+            "the same label failing in opposite directions."
         ),
         script=(
             "Numbers only get us so far, so here are two real test cases from our "
-            "error export. First, a false positive on threat. The comment, "
-            "redacted, says: \u201cI want to kill you off my Screen Name.\u201d It "
-            "is a frustrated message about a pop-up on a website, not a real "
-            "threat, and the gold label set is empty. Method 1 flags toxic only; "
-            "Method 2 flags toxic and threat. The word \u201ckill\u201d is there, "
-            "but the context is figurative, and that is exactly the kind of case "
-            "the lexical model avoids and the contextual model over-reads. Second, "
-            "a shared false negative. This comment is a historical remark about "
-            "voting, and the gold data labels it identity_hate. Both methods "
-            "predict no label at all, with very low identity_hate probabilities. "
-            "Our reading is that this is label noise rather than a model failure: "
-            "the comment does not obviously attack a group. Across the export, the "
-            "errors cluster in three places: quoted or figurative abuse, indirect "
-            "threats, and genuinely ambiguous gold labels. That is also why we do "
-            "not claim the rare-label scores are stable; a handful of decisions "
-            "can move them."
+            "error export, both on threat, the rarest label. Case 10 is a shared "
+            "false negative. The comment is generic advice: if someone is arguing a "
+            "fact, smack them upside the head and call them an idiot. The gold "
+            "labels are toxic, threat and insult. Both methods miss threat: "
+            "DistilBERT puts it at 0.0048 and TF-IDF at 0.0057, far below either "
+            "method's threat threshold, so this is a representation failure, not a "
+            "tuning mistake. TF-IDF also fires obscene at 0.3709, an extra false "
+            "positive. The violence is an idiom inside a conditional, so both "
+            "models read the row as name-calling rather than as an endorsement of "
+            "violence. Case 9 is a Method 2 false positive. The comment says I want "
+            "to kill you off my Screen Name. The gold label set is empty: the anger "
+            "is aimed at a pop-up that interferes with the space bar, not at a "
+            "person. DistilBERT fires toxic at 0.8931 and threat at 0.7509, well "
+            "above its threat threshold. TF-IDF also fires toxic at 0.6510 but keeps "
+            "threat off at 0.0557. So the same label fails in opposite directions: "
+            "the baseline under-reads an indirect threat, while the transformer "
+            "over-reads a figurative kill. That is also why we do not claim the "
+            "rare-label scores are stable; a handful of decisions can move them."
         ),
         cue=(
-            "Point at each case card as you introduce it; the confusion grid on the "
-            "right is Method 2's."
+            "Point at Case 10 first, then Case 9; the confusion grid on the right "
+            "is Method 2's."
         ),
     ),
     dict(
@@ -1085,7 +1132,7 @@ SLIDES = [
         numbers=[
             "macro-F1 0.5832 vs 0.5521",
             "subset accuracy 0.8708 vs 0.8686",
-            "identity_hate +0.085, severe_toxic +0.067 F1",
+            "identity_hate +0.086, severe_toxic +0.067 F1",
             "32-row test overlap",
         ],
         key=(
@@ -1098,21 +1145,23 @@ SLIDES = [
             "To conclude. Under one frozen split and one scoring protocol, the "
             "fine-tuned DistilBERT is the better system on macro-F1, 0.5832 "
             "against 0.5521, and it gains most on the rare labels that moderators "
-            "care about: identity_hate plus 0.085 and severe_toxic plus 0.067. The "
+            "care about: identity_hate plus 0.086 and severe_toxic plus 0.067. The "
             "TF-IDF baseline is slightly ahead on subset accuracy, 0.8708 against "
             "0.8686, and it is far cheaper to run, so the honest reading is that "
             "the ranking depends on which error you care about. We are explicit "
             "about the limits: Method 2 is re-scored, not retrained; 32 test texts "
             "overlap the training pool; labels are noisy; and this is one split "
-            "with no confidence intervals. Finally, the demo: Saleh will open the "
-            "Try-it section of the notebook, which loads our saved TF-IDF model "
-            "and classifies new comments live. If you type nothing, it shows a "
-            "friendly message instead of a traceback. Thank you, and we are happy "
-            "to take questions."
+            "with no confidence intervals. Finally, the live demo is the last part "
+            "of this slide's one minute fifteen: Saleh will open the Try-it section "
+            "of the notebook, which loads our saved TF-IDF model and classifies new "
+            "comments live. If you type nothing, it shows a friendly message "
+            "instead of a traceback. Thank you, and we are happy to take questions."
         ),
         cue=(
-            "Finish the sentence, then hand over: \u201cSaleh will drive the demo.\u201d "
-            "Do not describe BERT inference \u2014 the demo is Method 1 only."
+            "Spend about 0:30 on the takeaway, then hand over: \u201cSaleh will "
+            "drive the demo.\u201d The demo runs about 0:30 and is inside this "
+            "slide's 1:15. Do not describe BERT inference \u2014 the demo is "
+            "Method 1 only."
         ),
     ),
 ]
@@ -1188,10 +1237,18 @@ NUMBER_SOURCES = [
         "results/final_test.json \u2192 methods.*.metrics.mean_roc_auc",
     ),
     (
-        "per-label F1 changes, Method 2 \u2212 Method 1: identity_hate +0.085, "
+        "per-label F1 changes, Method 2 \u2212 Method 1: identity_hate +0.086, "
         "severe_toxic +0.067, obscene \u22120.023, threat +0.001",
-        "results/final_test.json \u2192 methods.*.metrics.per_label.*.f1 (3 dp); "
-        "cross-checked against per_label_delta",
+        "results/final_test.json \u2192 methods.*.metrics.per_label.*.f1 (rounded "
+        "once at 3 dp); cross-checked against per_label_delta",
+    ),
+    (
+        "error-case probabilities on slide 7: Case 10 threat 0.0048 "
+        "(DistilBERT) / 0.0057 (TF-IDF), TF-IDF obscene 0.3709; Case 9 "
+        "DistilBERT toxic 0.8931 and threat 0.7509, TF-IDF toxic 0.6510 and "
+        "threat 0.0557",
+        "results/errors.md \u2192 Case 10 and Case 9 per-label probability tables; "
+        "cross-checked against docs/errors/saleh.md and docs/errors/ammar.md",
     ),
     (
         "n = 63,928 test rows",
@@ -1231,10 +1288,11 @@ def write_notes(nums):
         "",
         "**Deck:** `slides/Group10_Slides.pptx` \u2014 exactly 8 slides, 16:9 white theme.",
         "**Talk:** multi-label toxicity classification on Jigsaw Wikipedia talk comments.",
-        f"**Clock:** the eight slide talks below sum to **{mmss(total)}** exactly. "
-        "The live Try-it demo runs *after* slide 8 and is not counted in the 12 minutes.",
+        f"**Clock:** the eight slide talks below sum to **{mmss(total)}** exactly, "
+        "and that total **includes** the live Try-it demo: it is part of slide 8's "
+        "1:15 (about 0:30 takeaway + about 0:30 demo).",
         "",
-        "## 1. Timing plan (sums to 12 minutes)",
+        "## 1. Timing plan (sums to 12 minutes, demo included)",
         "",
         "| # | Slide | Speaker | Duration | Running total |",
         "|---|---|---|---:|---:|",
@@ -1248,16 +1306,18 @@ def write_notes(nums):
         )
     lines += [
         "",
-        f"**Total: {mmss(total)}.** "
+        f"**Total: {mmss(total)}**, which **includes** the live demo inside slide 8 "
+        "(about 0:30 takeaway + about 0:30 demo, inside that slide's 1:15). "
         "Saleh Alnabbat 3:30 \u00b7 Mahdi Alkhamis 4:00 \u00b7 Ammar Bunajmah 4:30. "
         "Every member speaks.",
         "",
         "## 2. Numbers we are allowed to quote",
         "",
         "Every performance number below is read at build time from "
-        "`results/final_test.json`; the data facts are the ones the brief allows "
-        "and are read from `data/stats.json`, `results/bert_test.json` and "
-        "`tests/test_data.py`. Nothing is quoted from a terminal log, and no "
+        "`results/final_test.json`, except the slide-7 error-case probabilities, "
+        "which are pinned to `results/errors.md`; the data facts are the ones the "
+        "brief allows and are read from `data/stats.json`, `results/bert_test.json` "
+        "and `tests/test_data.py`. Nothing is quoted from a terminal log, and no "
         "other metric, probability or row count appears in the talk.",
         "",
         "| Number | Source |",
@@ -1291,7 +1351,11 @@ def write_notes(nums):
             "",
         ]
     lines += [
-        "## 4. The live demo (after slide 8 \u2014 not counted in the 12 minutes)",
+        "## 4. The live demo (inside slide 8 \u2014 counted in the 12 minutes)",
+        "",
+        "**When:** slide 8, \u201cTakeaway and live demo\u201d, 1:15 in total: about "
+        "0:30 of takeaway from Ammar, then about 0:30 of live demo driven by Saleh. "
+        "The demo is part of the 12:00, not an extra slot after it.",
         "",
         "**Who:** Saleh Alnabbat, who built the Try-it section.",
         "",
