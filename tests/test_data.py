@@ -21,6 +21,7 @@ Plain ``assert`` script: exits non-zero on the first failure and prints
 from __future__ import annotations
 
 import hashlib
+import json
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -133,6 +134,21 @@ def main() -> int:
     assert not _URL_RE.search(sample)
     assert "@alice" in sample, "src.data has no @handle rule; handles are preserved"
     print("cleaning: no raw URLs; __url__/__ip__ tokens; no __user__ token")
+
+    # data/stats.json is committed, so it must not record the builder's machine
+    # paths (an earlier build wrote D:\... paths into it).
+    stats = json.loads((ROOT / "data" / "stats.json").read_text(encoding="utf-8"))
+    recorded = [
+        stats["paths"]["raw_dir"],
+        stats["paths"]["stats"],
+        *stats["paths"]["processed"].values(),
+    ]
+    for path in recorded:
+        assert path.startswith("data/") and "\\" not in path, (
+            f"stats.json: machine-specific path {path!r}"
+        )
+    assert stats["sanity"]["ok"], f"stats.json sanity issues: {stats['sanity']['issues']}"
+    print("stats.json: repo-relative paths, sanity ok")
 
     # Alignment with the frozen Method 2 arrays, in exact order.
     with np.load(FROZEN_BERT_NPZ, allow_pickle=False) as run:

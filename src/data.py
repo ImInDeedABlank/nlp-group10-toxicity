@@ -78,6 +78,8 @@ import hashlib
 import ipaddress
 import json
 import re
+import ssl
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -86,25 +88,16 @@ from typing import Any
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
+# Label order, seed and paths come from src.config, the single source of truth;
+# LABELS is re-exported so ``from src.data import LABELS`` keeps working.
+from src.config import DATA_DIR, DEV_FRAC, LABELS, PROCESSED_DIR, RAW_DIR, ROOT, SEED
+
 # --------------------------------------------------------------------------- #
 # Constants
 # --------------------------------------------------------------------------- #
 
-LABELS: list[str] = [
-    "toxic",
-    "severe_toxic",
-    "obscene",
-    "threat",
-    "insult",
-    "identity_hate",
-]
-
 OUTPUT_COLUMNS: list[str] = ["id", "text", "raw_text", *LABELS]
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = PROJECT_ROOT / "data"
-RAW_DIR = DATA_DIR / "raw"
-PROCESSED_DIR = DATA_DIR / "processed"
 STATS_PATH = DATA_DIR / "stats.json"
 
 HF_DATASET_ID = "thesofakillers/jigsaw-toxic-comment-classification-challenge"
@@ -181,7 +174,7 @@ def _replace_ipv6(match: re.Match[str]) -> str:
 
 
 def clean(text: str) -> str:
-    """Normalise one comment.  Case is preserved on purpose (BERT needs it)."""
+    """Normalise one comment.  Case is preserved on purpose (see module docstring)."""
     if not isinstance(text, str) or not text:
         return ""
     out = _URL_RE.sub(URL_TOKEN, text)
@@ -242,6 +235,11 @@ def _finalise(frame: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- #
 
 
+def _rel(path: Path) -> str:
+    """Repo-relative POSIX path, so the committed stats.json is machine-independent."""
+    return path.relative_to(ROOT).as_posix()
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as fh:
@@ -253,12 +251,23 @@ def _sha256(path: Path) -> str:
 def _download(url: str, dest: Path) -> None:
     print(f"  downloading {url}")
     tmp = dest.with_suffix(dest.suffix + ".part")
-    with urllib.request.urlopen(url, timeout=300) as response, tmp.open("wb") as fh:
-        while True:
-            chunk = response.read(1 << 20)
-            if not chunk:
-                break
-            fh.write(chunk)
+    try:
+        with urllib.request.urlopen(url, timeout=300) as response, tmp.open("wb") as fh:
+            while True:
+                chunk = response.read(1 << 20)
+                if not chunk:
+                    break
+                fh.write(chunk)
+    except urllib.error.URLError as exc:
+        # The python.org macOS installer ships without a CA bundle until
+        # "Install Certificates.command" is run; say so instead of a bare traceback.
+        if isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise RuntimeError(
+                f"TLS certificate check failed for {url}. On macOS with the python.org "
+                "installer, run 'Install Certificates.command' in the Python folder "
+                "under Applications, or retry with SSL_CERT_FILE=/etc/ssl/cert.pem."
+            ) from exc
+        raise
     tmp.replace(dest)
     print(f"  saved {dest.name} ({dest.stat().st_size:,} bytes)")
 
@@ -452,8 +461,8 @@ def _format_table(stats: dict[str, Any]) -> str:
 
 
 def build_splits(
-    seed: int = 42,
-    dev_frac: float = 0.1,
+    seed: int = SEED,
+    dev_frac: float = DEV_FRAC,
     *,
     force_download: bool = False,
 ) -> dict[str, Any]:
@@ -529,7 +538,7 @@ def build_splits(
         print(f"  wrote {path} ({len(frame):,} rows, {path.stat().st_size:,} bytes)")
 
     # --- sanity + stats -----------------------------------------------------
-    sanity = _sanity_report(train_df, dev_df, test_df)
+    sanity = _sanity_report(train_df, dev_df, test_df, dev_frac)
 
     source_files = {}
     for filename in SOURCE_FILES:
@@ -570,7 +579,10 @@ def build_splits(
             "url_token": "__url__",
             "ip_token": "__ip__",
             "lowercased_in_text": False,
-            "lowercase_note": "LSTM tokenizer should lowercase via lower_text=True; BERT needs case.",
+            "lowercase_note": (
+                "text keeps case; distilbert-base-uncased lower-cases in its tokenizer "
+                "and the TF-IDF vectoriser lower-cases with lowercase=True."
+            ),
             "empty_text_dropped": True,
             "duplicate_text_dropped": "keep first, case-sensitive match on cleaned text",
         },
@@ -606,9 +618,9 @@ def build_splits(
         },
         "sanity": sanity,
         "paths": {
-            "raw_dir": str(RAW_DIR),
-            "processed": {name: str(path) for name, path in out_paths.items()},
-            "stats": str(STATS_PATH),
+            "raw_dir": _rel(RAW_DIR),
+            "processed": {name: _rel(path) for name, path in out_paths.items()},
+            "stats": _rel(STATS_PATH),
         },
     }
 
@@ -620,9 +632,12 @@ def build_splits(
 
 
 def _sanity_report(
-    train_df: pd.DataFrame, dev_df: pd.DataFrame, test_df: pd.DataFrame
+    train_df: pd.DataFrame,
+    dev_df: pd.DataFrame,
+    test_df: pd.DataFrame,
+    dev_frac: float = DEV_FRAC,
 ) -> dict[str, Any]:
-    """Cheap invariants other code relies on (dtypes, no NaN, 90/10, rates)."""
+    """Cheap invariants other code relies on (dtypes, no NaN, dev share, rates)."""
     issues: list[str] = []
     frames = {"train": train_df, "dev": dev_df, "test": test_df}
 
@@ -640,8 +655,8 @@ def _sanity_report(
 
     total = len(train_df) + len(dev_df)
     dev_share = len(dev_df) / total
-    if abs(dev_share - 0.1) > 0.005:
-        issues.append(f"dev share {dev_share:.3f} is not ~0.10")
+    if abs(dev_share - dev_frac) > 0.005:
+        issues.append(f"dev share {dev_share:.3f} is not ~{dev_frac:.2f}")
 
     rates: dict[str, dict[str, float]] = {}
     max_rate_delta = 0.0
