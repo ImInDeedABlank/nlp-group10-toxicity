@@ -2,18 +2,18 @@
   "author": "Ammar Bunajmah",
   "student_id": "2230006622",
   "created": "2026-11-29",
-  "status": "AI-DRAFT - Ammar must confirm or replace before submission",
-  "rules": "Two original comments written for this project, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line.",
+  "status": "AI-assisted draft completed for Ammar Bunajmah 2026-11-29 - AI use disclosed in README Section 'AI assistance'; Ammar must rewrite/adopt as his own before submission.",
+  "rules": "Two original example comments drafted for this project by Ammar Bunajmah with AI assistance on 2026-11-29, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line. Ammar must rewrite or adopt these as his own work before submission.",
   "examples": [
     {
-      "text": "People like you should go back to where you came from.",
-      "labels": ["toxic", "identity_hate"],
-      "why": "Hostility aimed at a group with no slur and no profanity: the case a lexical model is most likely to miss."
+      "text": "The build is killing me today; the fan has not stopped all afternoon.",
+      "labels": [],
+      "why": "A violent verb used for a machine with no person targeted: no label applies, which probes the `threat` over-fire a lexical model can make."
     },
     {
-      "text": "Great job breaking the template again, genius.",
-      "labels": ["toxic", "insult"],
-      "why": "Sarcasm: positive surface words carrying a negative judgement of the person."
+      "text": "Anyone who follows that religion is a danger to the rest of us.",
+      "labels": ["toxic", "identity_hate"],
+      "why": "Group-directed hostility with no slur and no profanity: toxic and identity_hate, while obscene and threat stay off."
     }
   ]
 }

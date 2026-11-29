@@ -3,7 +3,7 @@
   "student_id": "2230002430",
   "created": "2026-11-29",
   "status": "AI-assisted draft completed by Ammar Bunajmah 2026-11-29 - Saleh must confirm or replace as his own work before submission",
-  "rules": "Two original comments written for this project, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line.",
+  "rules": "Two original example comments written for this project (AI-assisted by Ammar Bunajmah on 2026-11-29; not taken from the Jigsaw dataset, the internet, or the previous draft). Labels use the six Jigsaw labels. `why` explains the labelling decision in one line. Saleh must review, rewrite or replace these as his own work before submission.",
   "examples": [
     {
       "text": "Revert that section again and you will be sorry for it.",

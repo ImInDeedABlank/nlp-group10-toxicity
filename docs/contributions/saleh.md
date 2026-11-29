@@ -66,7 +66,7 @@ them as your own test cases. For each example, label all six targets
 you understand, not to add training data. Remove the `_todo` field when the two
 examples are in place, and set `created` to the date you wrote them.
 
-`<<TBD: two examples and their labels - Saleh>>`
+AI-assisted draft completed by Ammar Bunajmah 2026-11-29; Saleh must adopt or rewrite as his own.
 
 ## Error analysis notes
 

@@ -12,7 +12,7 @@ satisfies it, and marks what is still open. Status values:
 
 | # | Required | Artefact | Status |
 |---|---|---|---|
-| 1 | Completed appendix with group details, contributions, skills learned | `submission/appendix/Group10_Appendix.docx` (+ `.md`) | AI-DRAFT - sign-off lines pending |
+| 1 | Completed appendix with group details, contributions, skills learned | `submission/appendix/Group10_Appendix.docx` (+ `.md`) | AI-DRAFT - Ammar signed 2026-11-29; Saleh and Mahdi signatures pending |
 | 2 | Report in Word or PDF, seven-section outline | `report/Group10_Report.docx`, `report/Group10_Report.pdf` | DONE (<= 8 pages) |
 | 3 | PowerPoint, 5-10 slides: problem, data, methods, results, conclusion | `slides/Group10_Slides.pptx` (8 slides) + `slides/speaker_notes.md` | DONE |
 | 4 | Working `.ipynb` + supporting code | `notebooks/Group10_NLP.ipynb` (executed), `src/`, `scripts/`, `tests/` | DONE |
@@ -40,16 +40,16 @@ satisfies it, and marks what is still open. Status values:
 | Fair testing: train/dev/test, learn from train, choose on dev, test once | report §IV-E; `src/tfidf.py --mode dev/final`; Method 2 thresholds re-derived on dev only | DONE |
 | Duplicates and related items kept in the same split | report §IV-E: 0 within-split, 0 train-dev, 32 official-split overlaps disclosed | DONE (disclosed) |
 | Accuracy and macro F1 for both methods on identical test examples | `results/final_test.json`, report Table 7-8, README | DONE |
-| Answer the question and explain at least three wrong predictions | report §VII answers RQ1-RQ3; `docs/errors/{saleh,mahdi,ammar}.md` | AI-DRAFT - members must rewrite in their own words |
+| Answer the question and explain at least three wrong predictions | report §VII answers RQ1-RQ3; `docs/errors/{saleh,mahdi,ammar}.md` | AI-DRAFT - AI-assisted stopgaps now exist (Ammar, 2026-11-29); each member must adopt or rewrite in their own words |
 
 ## 4. Individual requirements (brief p. 3, 2 marks + presentation 3 marks)
 
 | Requirement | Evidence | Status |
 |---|---|---|
-| Every member makes a technical contribution | per-module ownership in README, CODEOWNERS, appendix | DONE (code) / PENDING MEMBER (own commits) |
-| Two original labelled examples per member | `examples/{saleh,mahdi,ammar}.json` | AI-DRAFT - each member must confirm or replace |
-| Dated evidence of work | `docs/contributions/*.md`, issues #1-#9, commits, `docs/EVIDENCE.md` | PENDING MEMBER (their dated entries) |
-| Appendix completed | `submission/appendix/` | AI-DRAFT - sign-off pending |
+| Every member makes a technical contribution | per-module ownership in README, CODEOWNERS, appendix | DONE (code; PR #10 and PR #11 merged 2026-11-29) / PENDING MEMBER (own journal sign-off) |
+| Two original labelled examples per member | `examples/{saleh,mahdi,ammar}.json` | AI-DRAFT - AI-assisted stopgaps now exist (Ammar, 2026-11-29); each member must adopt or rewrite |
+| Dated evidence of work | `docs/contributions/*.md`, issues #1-#9, member branch commits, PR #10 and PR #11, `docs/EVIDENCE.md` | DONE (branch commits, PRs and dated journal rows) / PENDING MEMBER (sign-off) |
+| Appendix completed | `submission/appendix/` | AI-DRAFT - Ammar signed 2026-11-29; Saleh and Mahdi signatures pending |
 | Credit reused code, data, models and AI | README "AI assistance", report §V-C provenance, appendix disclosure | DONE |
 | Every member speaks in the 12-minute presentation | `slides/speaker_notes.md` durations sum to 12:00, each slide names its speaker | DONE |
 | Live notebook demonstration | Try-it section, pre-loaded model, empty-input demo | DONE |
@@ -67,16 +67,16 @@ satisfies it, and marks what is still open. Status values:
 
 ## 6. Open items before you upload
 
-| # | Action | Owner |
-|---|---|---|
-| 1 | Accept the GitHub invite and push your branch | Mahdi |
-| 2 | Re-run your module, then date and sign your journal entry | Saleh, Mahdi |
-| 3 | Confirm or rewrite the two original examples in your `examples/*.json` | each member |
-| 4 | Rewrite the AI-drafted error explanation in `docs/errors/<name>.md` in your own words | each member |
-| 5 | Sign the appendix (replace `Status: pending member confirmation`) | all three |
-| 6 | Confirm the dataset change with the instructor (Jigsaw instead of Davidson; six labels instead of three) | Ammar |
-| 7 | Build the ZIP only after 1-6 | Ammar |
-| 8 | Rehearse the 12-minute run-through with the speaker notes | all three |
+| # | Action | Owner | Status |
+|---|---|---|---|
+| 1 | Accept the GitHub invite and push your branch | Mahdi | DONE - branch pushed, PR #10 merged 2026-11-29 |
+| 2 | Re-run your module, then date and sign your journal entry | Saleh, Mahdi | DONE for the re-runs and dated journal rows (PR #11, PR #10); journal sign-off pending |
+| 3 | Confirm or rewrite the two original examples in your `examples/*.json` | each member | AI-DRAFT - AI-assisted stopgaps now exist (Ammar, 2026-11-29); each member must adopt or rewrite |
+| 4 | Rewrite the AI-drafted error explanation in `docs/errors/<name>.md` in your own words | each member | AI-DRAFT - AI-assisted stopgaps now exist (Ammar, 2026-11-29); each member must adopt or rewrite |
+| 5 | Sign the appendix (replace `Status: pending member confirmation`) | all three | Ammar signed 2026-11-29; Saleh and Mahdi pending |
+| 6 | Confirm the dataset change with the instructor (Jigsaw instead of Davidson; six labels instead of three) | Ammar | PENDING YOU - no record in the repository |
+| 7 | Build the ZIP only after 1-6 | Ammar | PENDING - ZIP not rebuilt after PR #10 and PR #11; rebuild once 3-6 are signed off |
+| 8 | Rehearse the 12-minute run-through with the speaker notes | all three | PENDING MEMBER |
 
 ## 7. Dates (brief p. 5)
 

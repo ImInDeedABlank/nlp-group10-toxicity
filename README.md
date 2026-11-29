@@ -191,12 +191,22 @@ scored from frozen probabilities.
 Parts of the repository scaffold, code and documentation were drafted with an AI
 coding assistant (DeepSeek Harness). The group is responsible for reviewing every
 generated file before submission and for being able to explain the parts they
-present: `<<TBD: per-member review statement and date/commit>>`. AI assistance
-was not used to produce result numbers - those are computed by the committed code
-from arrays and written to JSON - and it must not be used to write the two
-original labelled examples in `examples/`, which are each member's own work. All
-citations in the report point to real, checkable sources; no reference or result
-was generated to fill a gap.
+present.
+
+**Per-member review statements.** Ammar Bunajmah, 2026-11-29: I reviewed and
+merged PR #11 (`feat/data-saleh`, merge commit `df9b6f2`) and PR #10
+(`feat/tfidf-mahdi`, merge commit `d67fabb`), approving each one, and I am
+responsible for the documentation and code I merged. The per-member review
+statements for Saleh Alnabbat and Mahdi Alkhamis are still pending.
+
+AI assistance was not used to produce result numbers - those are computed by the
+committed code from arrays and written to JSON - and it must not be used to write
+the two original labelled examples in `examples/`, which must be each member's
+own work. In the current repository those examples, and the prose in
+`docs/errors/`, are AI-assisted stopgaps written by Ammar Bunajmah on 2026-11-29
+and disclosed as such in each file; all three members must still rewrite or adopt
+their own material before submission. All citations in the report point to real,
+checkable sources; no reference or result was generated to fill a gap.
 
 ## Documentation
 

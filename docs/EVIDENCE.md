@@ -19,9 +19,9 @@ Repository: <https://github.com/ImInDeedABlank/nlp-group10-toxicity>
 
 | Member | Code / tests | Branch | PR | Examples file | Error analysis |
 |---|---|---|---|---|---|
-| Saleh | `src/data.py`, `src/text.py`, `scripts/check_split_alignment.py`, `tests/test_data.py`, `src/inference.py`, `scripts/make_notebook.py`, `tests/test_inference.py` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/saleh.json`](../examples/saleh.json) | data-level note in [`docs/contributions/saleh.md`](contributions/saleh.md); export `results/errors.md` -> report Section VI-D |
+| Saleh | `src/data.py`, `src/text.py`, `scripts/check_split_alignment.py`, `tests/test_data.py`, `src/inference.py`, `scripts/make_notebook.py`, `tests/test_inference.py` | `feat/data-saleh` | [#11](https://github.com/ImInDeedABlank/nlp-group10-toxicity/pull/11) | [`examples/saleh.json`](../examples/saleh.json) | data-level note in [`docs/contributions/saleh.md`](contributions/saleh.md); export `results/errors.md` -> report Section VI-D |
 | Mahdi | `src/tfidf.py`, `tests/test_tfidf.py`, `results/tfidf_dev.json`, `results/tfidf_test.json` | `feat/tfidf-mahdi` | [#10](https://github.com/ImInDeedABlank/nlp-group10-toxicity/pull/10) | [`examples/mahdi.json`](../examples/mahdi.json) | Method 1 note in [`docs/contributions/mahdi.md`](contributions/mahdi.md); export `results/errors.md` -> report Section VI-D |
-| Ammar | `src/bert_frozen.py`, `src/evaluate.py`, `scripts/error_analysis.py`, `scripts/make_figures.py`, `tests/test_metrics.py`, `results/bert_test.json`, `results/final_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/ammar.json`](../examples/ammar.json) | comparison note in [`docs/contributions/ammar.md`](contributions/ammar.md); export `results/errors.md` -> report Section VI-D |
+| Ammar | `src/bert_frozen.py`, `src/evaluate.py`, `scripts/error_analysis.py`, `scripts/make_figures.py`, `tests/test_metrics.py`, `results/bert_test.json`, `results/final_test.json` | `main (direct commits)` | — | [`examples/ammar.json`](../examples/ammar.json) | comparison note in [`docs/contributions/ammar.md`](contributions/ammar.md); export `results/errors.md` -> report Section VI-D |
 
 ### What to run
 
@@ -65,8 +65,8 @@ is not evidence yet.
 | Colab revision history | notebook edit timeline and run timestamps - **only if Colab was actually used**; the frozen Method 2 reference records a Modal run on an NVIDIA A10 (`modal_mode`, `device`, `gpu` in the JSON), so do not attribute that run to Colab | `<<TBD: member>>` | `<<date / link>>` |
 | Google Docs version history | report drafting timeline and which member edited which section; export as PDF with the version history visible | `<<TBD: member>>` | `<<date / link>>` |
 | Team chat export | coordination, division of work, decisions taken between meetings; redact phone numbers before filing | `<<TBD: member>>` | `<<date / link>>` |
-| PR reviews | review ownership and technical discussion on each merged branch | `<<TBD: member>>` | `<<date / link>>` |
-| GitHub commit history | code timeline per member; the `git log`/blame view is the source of truth | `<<TBD: member>>` | `<<date / link>>` |
+| PR reviews | review ownership and technical discussion on each merged branch | Ammar | 2026-11-29 — PR #10 and PR #11 (one approval each; second member review pending) |
+| GitHub commit history | code timeline per member; the `git log`/blame view is the source of truth | `<<TBD: member>>` | https://github.com/ImInDeedABlank/nlp-group10-toxicity/commits/main — 2026-11-29 |
 | Modal run log / checkpoint metadata | provenance of the 2026-11-26 Method 2 run (config, GPU, checkpoint SHA-256) | `<<TBD: member>>` | `<<date / link>>` |
 
 ## 4. Filing status
