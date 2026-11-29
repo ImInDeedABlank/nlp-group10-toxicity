@@ -2,18 +2,18 @@
   "author": "Mahdi Alkhamis",
   "student_id": "2230006859",
   "created": "2026-11-29",
-  "status": "AI-DRAFT - Mahdi must confirm or replace before submission",
-  "rules": "Two original comments written for this project, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line.",
+  "status": "AI-assisted draft completed by Ammar Bunajmah 2026-11-29 - Mahdi must confirm or replace as his own work before submission",
+  "rules": "Two original example comments written for this project (AI-assisted by Ammar Bunajmah on 2026-11-29; not taken from the Jigsaw dataset, the internet, or the previous draft). Labels use the six Jigsaw labels. `why` explains the labelling decision in one line. Mahdi must review, rewrite or replace these as his own work before submission.",
   "examples": [
     {
-      "text": "I am not calling you stupid, I am saying that edit was stupid.",
-      "labels": [],
-      "why": "The insult word appears but is denied and re-scoped: a bag-of-words model tends to fire on 'stupid' regardless."
+      "text": "Great job breaking the build again, genius. Try reading the error message this time.",
+      "labels": ["toxic", "insult"],
+      "why": "The sarcastic 'genius' attacks the person rather than the bug, and the put-down stands without any threat, so toxic and insult apply."
     },
     {
-      "text": "Keep reverting my edits and someone might pay you a visit.",
-      "labels": ["toxic", "threat"],
-      "why": "An implicit threat with no violent keyword: the danger is in the implication."
+      "text": "I hope your headphones only ever play the alarm sound, and I hope it happens during every exam.",
+      "labels": ["toxic"],
+      "why": "It is a hostile wish with no stated intention to cause harm, which probes the curse-versus-threat boundary that Case 8 exposes."
     }
   ]
 }

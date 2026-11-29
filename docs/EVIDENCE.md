@@ -20,7 +20,7 @@ Repository: <https://github.com/ImInDeedABlank/nlp-group10-toxicity>
 | Member | Code / tests | Branch | PR | Examples file | Error analysis |
 |---|---|---|---|---|---|
 | Saleh | `src/data.py`, `src/text.py`, `scripts/check_split_alignment.py`, `tests/test_data.py`, `src/inference.py`, `scripts/make_notebook.py`, `tests/test_inference.py` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/saleh.json`](../examples/saleh.json) | data-level note in [`docs/contributions/saleh.md`](contributions/saleh.md); export `results/errors.md` -> report Section VI-D |
-| Mahdi | `src/tfidf.py`, `tests/test_tfidf.py`, `results/tfidf_dev.json`, `results/tfidf_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/mahdi.json`](../examples/mahdi.json) | Method 1 note in [`docs/contributions/mahdi.md`](contributions/mahdi.md); export `results/errors.md` -> report Section VI-D |
+| Mahdi | `src/tfidf.py`, `tests/test_tfidf.py`, `results/tfidf_dev.json`, `results/tfidf_test.json` | `feat/tfidf-mahdi` | [#10](https://github.com/ImInDeedABlank/nlp-group10-toxicity/pull/10) | [`examples/mahdi.json`](../examples/mahdi.json) | Method 1 note in [`docs/contributions/mahdi.md`](contributions/mahdi.md); export `results/errors.md` -> report Section VI-D |
 | Ammar | `src/bert_frozen.py`, `src/evaluate.py`, `scripts/error_analysis.py`, `scripts/make_figures.py`, `tests/test_metrics.py`, `results/bert_test.json`, `results/final_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/ammar.json`](../examples/ammar.json) | comparison note in [`docs/contributions/ammar.md`](contributions/ammar.md); export `results/errors.md` -> report Section VI-D |
 
 ### What to run
