@@ -164,13 +164,51 @@ def _artefact_megabytes(path: Path) -> float:
     return Path(path).stat().st_size / 1e6
 
 
-def _feature_set_note(n_features: int | None, max_features: int | None) -> str:
-    cap = "no cap (full vocabulary)" if max_features is None else f"max_features={max_features:,}"
-    size = "unknown" if n_features is None else f"{n_features:,}"
+def _feature_set_note(model: "TfidfToxicity") -> str:
+    """Describe the feature set from the model's own settings, not from constants."""
+    lo, hi = model.ngram_range
+    cap = (
+        "no cap (full vocabulary)"
+        if model.max_features is None
+        else f"max_features={model.max_features:,}"
+    )
+    size = "unknown" if model.n_features_ is None else f"{model.n_features_:,}"
     return (
-        "word 1-2 grams (TfidfVectorizer ngram_range=(1, 2)), min_df=3, "
-        "sublinear_tf=True, strip_accents='unicode', lowercase=True, "
+        f"word {lo}-{hi} grams (TfidfVectorizer ngram_range=({lo}, {hi})), "
+        f"min_df={model.min_df}, sublinear_tf={model.sublinear_tf}, "
+        f"strip_accents={model.strip_accents!r}, lowercase={model.lowercase}, "
         f"{cap}; {size} features on train. No character n-grams (never used)."
+    )
+
+
+#: SPEC Section 7: a step over ~15 minutes must be reduced and the reduction recorded.
+RUNTIME_BUDGET_SECONDS = 15 * 60
+
+
+def _scope_note(max_features: int | None, c_grid: Sequence[float] | None) -> str:
+    """State whether this run used the full setup or a reduced one (SPEC Section 7)."""
+    grid = None if c_grid is None else [float(c) for c in c_grid]
+    full_grid = grid is None or tuple(grid) == DEFAULT_C_GRID
+    if max_features is None and full_grid:
+        return (
+            "No reduction: full min_df vocabulary and the default "
+            f"{len(DEFAULT_C_GRID)}-point C grid {list(DEFAULT_C_GRID)}; "
+            "no features or candidates were dropped."
+        )
+    parts = []
+    if max_features is not None:
+        parts.append(f"vocabulary capped at max_features={max_features:,}")
+    if not full_grid:
+        parts.append(f"C grid {grid} instead of the default {list(DEFAULT_C_GRID)}")
+    return "Reduced run: " + "; ".join(parts) + "."
+
+
+def _budget_note(total_seconds: float) -> str:
+    inside = total_seconds <= RUNTIME_BUDGET_SECONDS
+    return (
+        f"Total {total_seconds:.1f}s, "
+        + ("inside" if inside else "OVER")
+        + f" the {RUNTIME_BUDGET_SECONDS // 60}-minute budget."
     )
 
 
@@ -222,6 +260,8 @@ class TfidfToxicity:
         )
         # One shared LogisticRegression specification; OneVsRestClassifier fits the
         # six binary problems internally and predict_proba returns (n, 6).
+        # LogisticRegression gets no n_jobs: it has no effect since sklearn 1.8, warns
+        # in 1.9 and is removed in 1.10. Parallelism (none) is set on the wrapper.
         self.classifier = OneVsRestClassifier(
             LogisticRegression(
                 C=self.C,
@@ -229,7 +269,6 @@ class TfidfToxicity:
                 max_iter=self.max_iter,
                 tol=self.tol,
                 random_state=SEED,
-                n_jobs=1,
             ),
             n_jobs=1,
         )
@@ -368,17 +407,34 @@ class TfidfToxicity:
 
 
 def _model_from_config(cfg: dict[str, Any]) -> TfidfToxicity:
+    """Rebuild the exact model that ``--mode dev`` selected.
+
+    ``run_dev`` records the vectoriser settings under ``config.vectorizer`` and the
+    classifier settings under ``config.classifier``.  Those nested blocks win, then
+    any top-level key (older files), then the module default.  Reading only the top
+    level (as before) silently fell back to the module constants, so a change to a
+    constant between the dev and final runs would have refitted a different model
+    than the one whose thresholds were tuned.
+    """
+    vec = cfg.get("vectorizer") or {}
+    clf = cfg.get("classifier") or {}
+
+    def pick(block: dict[str, Any], key: str, default: Any) -> Any:
+        if key in block:
+            return block[key]
+        return cfg.get(key, default)
+
     return TfidfToxicity(
         C=float(cfg["C"]),
-        max_features=cfg.get("max_features"),
-        ngram_range=tuple(cfg.get("ngram_range", NGRAM_RANGE)),
-        min_df=int(cfg.get("min_df", MIN_DF)),
-        sublinear_tf=bool(cfg.get("sublinear_tf", SUBLINEAR_TF)),
-        strip_accents=str(cfg.get("strip_accents", STRIP_ACCENTS)),
-        lowercase=bool(cfg.get("lowercase", LOWERCASE)),
-        max_iter=int(cfg.get("max_iter", MAX_ITER)),
-        tol=float(cfg.get("tol", TOL)),
-        solver=str(cfg.get("solver", SOLVER)),
+        max_features=pick(vec, "max_features", DEFAULT_MAX_FEATURES),
+        ngram_range=tuple(pick(vec, "ngram_range", NGRAM_RANGE)),
+        min_df=int(pick(vec, "min_df", MIN_DF)),
+        sublinear_tf=bool(pick(vec, "sublinear_tf", SUBLINEAR_TF)),
+        strip_accents=pick(vec, "strip_accents", STRIP_ACCENTS),
+        lowercase=bool(pick(vec, "lowercase", LOWERCASE)),
+        max_iter=int(pick(clf, "max_iter", MAX_ITER)),
+        tol=float(pick(clf, "tol", TOL)),
+        solver=str(pick(clf, "solver", SOLVER)),
     )
 
 
@@ -435,6 +491,7 @@ def run_dev(
     t0 = time.perf_counter()
     X_train = base.vectorizer.fit_transform(_as_texts(train_df["text"]))
     n_features = int(X_train.shape[1])
+    base.n_features_ = n_features
     vectorize_seconds = time.perf_counter() - t0
 
     candidates: list[dict[str, Any]] = []
@@ -492,14 +549,20 @@ def run_dev(
 
     config = {
         "model": "TfidfVectorizer + OneVsRestClassifier(LogisticRegression)",
-        "feature_set": _feature_set_note(n_features, max_features),
+        "feature_set": _feature_set_note(base),
         "vectorizer": {
-            "ngram_range": list(NGRAM_RANGE),
-            "min_df": MIN_DF,
-            "sublinear_tf": SUBLINEAR_TF,
-            "strip_accents": STRIP_ACCENTS,
-            "lowercase": LOWERCASE,
-            "max_features": max_features,
+            "ngram_range": list(base.ngram_range),
+            "min_df": base.min_df,
+            "sublinear_tf": base.sublinear_tf,
+            "strip_accents": base.strip_accents,
+            "lowercase": base.lowercase,
+            "max_features": base.max_features,
+        },
+        "classifier": {
+            "solver": base.solver,
+            "max_iter": base.max_iter,
+            "tol": base.tol,
+            "random_state": SEED,
         },
         "max_features": max_features,
         "n_features": n_features,
@@ -524,9 +587,9 @@ def run_dev(
 
     notes = (
         "Method 1 baseline. Feature set: "
-        + _feature_set_note(n_features, max_features)
-        + " Classifier: one-vs-rest logistic regression, solver=lbfgs, max_iter=1000, "
-        "tol=1e-4, C chosen by dev macro-F1 from C in "
+        + _feature_set_note(base)
+        + f" Classifier: one-vs-rest logistic regression, solver={base.solver}, "
+        f"max_iter={base.max_iter}, tol={base.tol:g}, C chosen by dev macro-F1 from C in "
         + str(grid)
         + f"; chosen C={best['C']:g}. Thresholds were tuned on the dev split only "
         "(src.metrics.tune_thresholds, per label, THRESHOLD_GRID); every C candidate "
@@ -534,10 +597,10 @@ def run_dev(
         "loaded or read in --mode dev. "
         f"Timings: vectorizer fit {vectorize_seconds:.1f}s, six-label fits "
         + ", ".join(f"C={c['C']:g}:{c['fit_seconds']:.1f}s" for c in candidates)
-        + f", dev scoring included; total {total_seconds:.1f}s. "
-        "No reduction was needed: the full min_df=3 word 1-2 gram vocabulary and the "
-        "4-point C grid fit comfortably inside the 15-minute budget (and the compressed "
-        "artifact is well under 25 MB), so no features or candidates were dropped."
+        + ", dev scoring included. "
+        + _budget_note(total_seconds)
+        + " "
+        + _scope_note(max_features, grid)
     )
 
     payload = {
@@ -618,9 +681,22 @@ def run_final(
     threshold_map = {lab: float(thresholds[i]) for i, lab in enumerate(LABELS)}
     config = {
         "model": "TfidfVectorizer + OneVsRestClassifier(LogisticRegression)",
-        "feature_set": _feature_set_note(model.n_features_, cfg.get("max_features")),
-        "vectorizer": cfg.get("vectorizer"),
-        "max_features": cfg.get("max_features"),
+        "feature_set": _feature_set_note(model),
+        "vectorizer": {
+            "ngram_range": list(model.ngram_range),
+            "min_df": model.min_df,
+            "sublinear_tf": model.sublinear_tf,
+            "strip_accents": model.strip_accents,
+            "lowercase": model.lowercase,
+            "max_features": model.max_features,
+        },
+        "classifier": {
+            "solver": model.solver,
+            "max_iter": model.max_iter,
+            "tol": model.tol,
+            "random_state": SEED,
+        },
+        "max_features": model.max_features,
         "n_features": model.n_features_,
         "C": float(cfg["C"]),
         "thresholds": threshold_map,
@@ -640,18 +716,18 @@ def run_final(
     }
 
     notes = (
-        "Method 1 baseline: TF-IDF word 1-2 grams + one-vs-rest logistic regression. "
-        + _feature_set_note(model.n_features_, cfg.get("max_features"))
+        "Method 1 baseline: TF-IDF word n-grams + one-vs-rest logistic regression. "
+        + _feature_set_note(model)
         + f" Chosen C={cfg['C']:g} (selected on dev macro-F1 in --mode dev). "
         "Thresholds were tuned on dev only and applied unchanged to test; the test split "
         "was scored once with src.metrics.compute. "
         "The saved artifact is the exact fitted object that produced these probabilities "
         "(same C, same vectoriser); it was reloaded and its test probabilities asserted "
         "equal to the scored ones. "
-        f"Timings: fit {fit_seconds:.1f}s, test predict {predict_seconds:.1f}s, "
-        f"total {total_seconds:.1f}s. Artifact {artifact_mb:.2f} MB compressed (< 25 MB). "
-        "No reduction was needed: full min_df=3 vocabulary, 4-point C grid, no char n-grams "
-        "were ever used."
+        f"Timings: fit {fit_seconds:.1f}s, test predict {predict_seconds:.1f}s. "
+        + _budget_note(total_seconds)
+        + f" Artifact {artifact_mb:.2f} MB compressed (< 25 MB). "
+        + _scope_note(model.max_features, cfg.get("c_grid"))
     )
 
     payload = {
