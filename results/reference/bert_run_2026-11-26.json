@@ -1,0 +1,494 @@
+{
+ "run_name": "final_bert",
+ "model": "bert",
+ "created_at": "2026-11-26T14:49:06+00:00",
+ "git_sha_or_none": null,
+ "config": {
+  "run_name": "final_bert",
+  "model": "bert",
+  "max_len": 256,
+  "epochs": 2,
+  "lr": 2e-05,
+  "batch_size": 32,
+  "hidden": null,
+  "dropout": 0.3,
+  "embed_dim": null,
+  "pos_weight": "none",
+  "pos_weight_values": null,
+  "seed": 42,
+  "optimizer": "adamw",
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "num_workers": 2,
+  "precision": "fp32",
+  "nvidia_tf32_override": "1",
+  "label_order": [
+   "toxic",
+   "severe_toxic",
+   "obscene",
+   "threat",
+   "insult",
+   "identity_hate"
+  ],
+  "n_train": 143364,
+  "n_dev": 15930,
+  "n_test": 63928,
+  "n_test_expected": 63928,
+  "n_params": 66367494,
+  "device": "cuda",
+  "limit": 0,
+  "single_shot": true,
+  "env": {
+   "python": "3.14.2",
+   "torch": "2.14.1+cu126",
+   "cuda_available": true,
+   "cuda_version": "12.6",
+   "device": "cuda",
+   "gpu": "NVIDIA A10",
+   "transformers": "5.23.0"
+  },
+  "model_name": "distilbert-base-uncased",
+  "tokenizer": "BertTokenizer",
+  "vocab_size": 30522,
+  "tokenize_s": 38.6
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.04655053793482472,
+   "dev": {
+    "mean_roc_auc": 0.9911980464437593,
+    "macro_f1": 0.6134962381157402,
+    "per_label": {
+     "toxic": {
+      "precision": 0.8195679796696315,
+      "recall": 0.8447937131630648,
+      "f1": 0.8319896807481457,
+      "roc_auc": 0.9891024031275593,
+      "support": 1527
+     },
+     "severe_toxic": {
+      "precision": 0.5641025641025641,
+      "recall": 0.4049079754601227,
+      "f1": 0.4714285714285714,
+      "roc_auc": 0.992417182583333,
+      "support": 163
+     },
+     "obscene": {
+      "precision": 0.8139269406392694,
+      "recall": 0.8580024067388689,
+      "f1": 0.8353837141183362,
+      "roc_auc": 0.9944960931338923,
+      "support": 831
+     },
+     "threat": {
+      "precision": 0.9333333333333333,
+      "recall": 0.2413793103448276,
+      "f1": 0.3835616438356164,
+      "roc_auc": 0.99111208634594,
+      "support": 58
+     },
+     "insult": {
+      "precision": 0.7471839799749687,
+      "recall": 0.7653846153846153,
+      "f1": 0.7561747941735275,
+      "roc_auc": 0.9897734619615808,
+      "support": 780
+     },
+     "identity_hate": {
+      "precision": 0.7333333333333333,
+      "recall": 0.2773109243697479,
+      "f1": 0.4024390243902439,
+      "roc_auc": 0.9902870515102504,
+      "support": 119
+     }
+    },
+    "thresholds": {
+     "toxic": 0.5,
+     "severe_toxic": 0.5,
+     "obscene": 0.5,
+     "threat": 0.5,
+     "insult": 0.5,
+     "identity_hate": 0.5
+    }
+   },
+   "score": 0.9911980464437593,
+   "is_best": true
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.03305918155592985,
+   "dev": {
+    "mean_roc_auc": 0.989977593665002,
+    "macro_f1": 0.692500315622687,
+    "per_label": {
+     "toxic": {
+      "precision": 0.8455445544554455,
+      "recall": 0.8388998035363457,
+      "f1": 0.8422090729783037,
+      "roc_auc": 0.9890544341499836,
+      "support": 1527
+     },
+     "severe_toxic": {
+      "precision": 0.576,
+      "recall": 0.44171779141104295,
+      "f1": 0.5,
+      "roc_auc": 0.9926401379599622,
+      "support": 163
+     },
+     "obscene": {
+      "precision": 0.797164667393675,
+      "recall": 0.8796630565583634,
+      "f1": 0.8363844393592678,
+      "roc_auc": 0.9944886811624106,
+      "support": 831
+     },
+     "threat": {
+      "precision": 0.8,
+      "recall": 0.5517241379310345,
+      "f1": 0.6530612244897959,
+      "roc_auc": 0.9876490371245829,
+      "support": 58
+     },
+     "insult": {
+      "precision": 0.7623762376237624,
+      "recall": 0.7897435897435897,
+      "f1": 0.7758186397984886,
+      "roc_auc": 0.9902654650080392,
+      "support": 780
+     },
+     "identity_hate": {
+      "precision": 0.5,
+      "recall": 0.6050420168067226,
+      "f1": 0.5475285171102662,
+      "roc_auc": 0.9857678065850337,
+      "support": 119
+     }
+    },
+    "thresholds": {
+     "toxic": 0.5,
+     "severe_toxic": 0.5,
+     "obscene": 0.5,
+     "threat": 0.5,
+     "insult": 0.5,
+     "identity_hate": 0.5
+    }
+   },
+   "score": 0.989977593665002,
+   "is_best": false
+  }
+ ],
+ "best_epoch": 1,
+ "dev_metrics": {
+  "mean_roc_auc": 0.9911980464437593,
+  "macro_f1": 0.6866463927095862,
+  "per_label": {
+   "toxic": {
+    "precision": 0.8522033898305085,
+    "recall": 0.8231827111984283,
+    "f1": 0.8374417055296469,
+    "roc_auc": 0.9891024031275593,
+    "support": 1527
+   },
+   "severe_toxic": {
+    "precision": 0.45493562231759654,
+    "recall": 0.6503067484662577,
+    "f1": 0.5353535353535354,
+    "roc_auc": 0.992417182583333,
+    "support": 163
+   },
+   "obscene": {
+    "precision": 0.7939914163090128,
+    "recall": 0.8904933814681107,
+    "f1": 0.8394781622234827,
+    "roc_auc": 0.9944960931338923,
+    "support": 831
+   },
+   "threat": {
+    "precision": 0.7317073170731707,
+    "recall": 0.5172413793103449,
+    "f1": 0.6060606060606061,
+    "roc_auc": 0.99111208634594,
+    "support": 58
+   },
+   "insult": {
+    "precision": 0.7048319327731093,
+    "recall": 0.8602564102564103,
+    "f1": 0.7748267898383372,
+    "roc_auc": 0.9897734619615808,
+    "support": 780
+   },
+   "identity_hate": {
+    "precision": 0.4825174825174825,
+    "recall": 0.5798319327731093,
+    "f1": 0.5267175572519084,
+    "roc_auc": 0.9902870515102504,
+    "support": 119
+   }
+  },
+  "thresholds": {
+   "toxic": 0.56,
+   "severe_toxic": 0.35,
+   "obscene": 0.41,
+   "threat": 0.27,
+   "insult": 0.36,
+   "identity_hate": 0.22
+  }
+ },
+ "dev_metrics_at_0.5": {
+  "mean_roc_auc": 0.9911980464437593,
+  "macro_f1": 0.6134962381157402,
+  "per_label": {
+   "toxic": {
+    "precision": 0.8195679796696315,
+    "recall": 0.8447937131630648,
+    "f1": 0.8319896807481457,
+    "roc_auc": 0.9891024031275593,
+    "support": 1527
+   },
+   "severe_toxic": {
+    "precision": 0.5641025641025641,
+    "recall": 0.4049079754601227,
+    "f1": 0.4714285714285714,
+    "roc_auc": 0.992417182583333,
+    "support": 163
+   },
+   "obscene": {
+    "precision": 0.8139269406392694,
+    "recall": 0.8580024067388689,
+    "f1": 0.8353837141183362,
+    "roc_auc": 0.9944960931338923,
+    "support": 831
+   },
+   "threat": {
+    "precision": 0.9333333333333333,
+    "recall": 0.2413793103448276,
+    "f1": 0.3835616438356164,
+    "roc_auc": 0.99111208634594,
+    "support": 58
+   },
+   "insult": {
+    "precision": 0.7471839799749687,
+    "recall": 0.7653846153846153,
+    "f1": 0.7561747941735275,
+    "roc_auc": 0.9897734619615808,
+    "support": 780
+   },
+   "identity_hate": {
+    "precision": 0.7333333333333333,
+    "recall": 0.2773109243697479,
+    "f1": 0.4024390243902439,
+    "roc_auc": 0.9902870515102504,
+    "support": 119
+   }
+  },
+  "thresholds": {
+   "toxic": 0.5,
+   "severe_toxic": 0.5,
+   "obscene": 0.5,
+   "threat": 0.5,
+   "insult": 0.5,
+   "identity_hate": 0.5
+  }
+ },
+ "test_metrics": {
+  "mean_roc_auc": 0.9845361295097712,
+  "macro_f1": 0.58321074933938,
+  "per_label": {
+   "toxic": {
+    "precision": 0.542046904131096,
+    "recall": 0.9073587385019711,
+    "f1": 0.6786657657104245,
+    "roc_auc": 0.9726630074490688,
+    "support": 6088
+   },
+   "severe_toxic": {
+    "precision": 0.2774451097804391,
+    "recall": 0.7574931880108992,
+    "f1": 0.40613586559532505,
+    "roc_auc": 0.9896836427423856,
+    "support": 367
+   },
+   "obscene": {
+    "precision": 0.5569805789666544,
+    "recall": 0.8240715641095148,
+    "f1": 0.6646988083524653,
+    "roc_auc": 0.9798715108212825,
+    "support": 3689
+   },
+   "threat": {
+    "precision": 0.42857142857142855,
+    "recall": 0.5687203791469194,
+    "f1": 0.48879837067209775,
+    "roc_auc": 0.9944328025725723,
+    "support": 211
+   },
+   "insult": {
+    "precision": 0.5618709295441089,
+    "recall": 0.8312408759124088,
+    "f1": 0.6705134243994347,
+    "roc_auc": 0.9799705003467887,
+    "support": 3425
+   },
+   "identity_hate": {
+    "precision": 0.5340909090909091,
+    "recall": 0.6601123595505618,
+    "f1": 0.5904522613065326,
+    "roc_auc": 0.9905953131265304,
+    "support": 712
+   }
+  },
+  "thresholds": {
+   "toxic": 0.56,
+   "severe_toxic": 0.35,
+   "obscene": 0.41,
+   "threat": 0.27,
+   "insult": 0.36,
+   "identity_hate": 0.22
+  }
+ },
+ "test_metrics_at_0.5": {
+  "mean_roc_auc": 0.9845361295097712,
+  "macro_f1": 0.5635206296908449,
+  "per_label": {
+   "toxic": {
+    "precision": 0.5183752417794971,
+    "recall": 0.9244415243101183,
+    "f1": 0.6642667453526114,
+    "roc_auc": 0.9726630074490688,
+    "support": 6088
+   },
+   "severe_toxic": {
+    "precision": 0.3872255489021956,
+    "recall": 0.5286103542234333,
+    "f1": 0.4470046082949309,
+    "roc_auc": 0.9896836427423856,
+    "support": 367
+   },
+   "obscene": {
+    "precision": 0.5940794809407948,
+    "recall": 0.7942531851450257,
+    "f1": 0.6797355295209373,
+    "roc_auc": 0.9798715108212825,
+    "support": 3689
+   },
+   "threat": {
+    "precision": 0.6336633663366337,
+    "recall": 0.3033175355450237,
+    "f1": 0.41025641025641024,
+    "roc_auc": 0.9944328025725723,
+    "support": 211
+   },
+   "insult": {
+    "precision": 0.6718498659517427,
+    "recall": 0.7316788321167883,
+    "f1": 0.7004891684136967,
+    "roc_auc": 0.9799705003467887,
+    "support": 3425
+   },
+   "identity_hate": {
+    "precision": 0.7973856209150327,
+    "recall": 0.34269662921348315,
+    "f1": 0.4793713163064833,
+    "roc_auc": 0.9905953131265304,
+    "support": 712
+   }
+  },
+  "thresholds": {
+   "toxic": 0.5,
+   "severe_toxic": 0.5,
+   "obscene": 0.5,
+   "threat": 0.5,
+   "insult": 0.5,
+   "identity_hate": 0.5
+  }
+ },
+ "thresholds": {
+  "toxic": 0.56,
+  "severe_toxic": 0.35,
+  "obscene": 0.41,
+  "threat": 0.27,
+  "insult": 0.36,
+  "identity_hate": 0.22
+ },
+ "confusion": {
+  "toxic": [
+   [
+    53173,
+    4667
+   ],
+   [
+    564,
+    5524
+   ]
+  ],
+  "severe_toxic": [
+   [
+    62837,
+    724
+   ],
+   [
+    89,
+    278
+   ]
+  ],
+  "obscene": [
+   [
+    57821,
+    2418
+   ],
+   [
+    649,
+    3040
+   ]
+  ],
+  "threat": [
+   [
+    63557,
+    160
+   ],
+   [
+    91,
+    120
+   ]
+  ],
+  "insult": [
+   [
+    58283,
+    2220
+   ],
+   [
+    578,
+    2847
+   ]
+  ],
+  "identity_hate": [
+   [
+    62806,
+    410
+   ],
+   [
+    242,
+    470
+   ]
+  ]
+ },
+ "test_rows": 63928,
+ "test_first_id": "0001ea8717f6de06",
+ "test_last_id": "fffb5451268fb5ba",
+ "figures": {
+  "roc": "/tmp/final/figures/roc_curves.png",
+  "confusion": "/tmp/final/figures/confusion_matrices.png"
+ },
+ "train_seconds": 1215.09,
+ "runtime_s": 1374.43,
+ "checkpoint": {
+  "volume_path": "checkpoints/final_bert.pt",
+  "bytes": 265506679,
+  "sha256": "ffdde48e1c5608673f172b36ebf6a982a2c50b70749fbb1c1c4edbe61f511489",
+  "local_path_after_download": "checkpoints/final_bert.pt"
+ },
+ "probs": "/tmp/final/probs.npz",
+ "probs_path": "results/predictions/final_bert.npz",
+ "modal_mode": "final"
+}

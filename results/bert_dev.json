@@ -1,0 +1,281 @@
+{
+  "run_name": "bert_dev",
+  "method": "bert_frozen",
+  "created_at": "2026-11-29T15:37:49+00:00",
+  "split": "dev",
+  "n": 15930,
+  "config": {
+    "source_npz": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\predictions\\final_bert.npz",
+    "source_run_name": "final_bert",
+    "original_created_at": "2026-11-26T14:49:06Z",
+    "model": "distilbert-base-uncased",
+    "original_run_config": {
+      "run_name": "final_bert",
+      "model": "bert",
+      "max_len": 256,
+      "epochs": 2,
+      "lr": 2e-05,
+      "batch_size": 32,
+      "hidden": null,
+      "dropout": 0.3,
+      "embed_dim": null,
+      "pos_weight": "none",
+      "pos_weight_values": null,
+      "seed": 42,
+      "optimizer": "adamw",
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "num_workers": 2,
+      "precision": "fp32",
+      "nvidia_tf32_override": "1",
+      "label_order": [
+        "toxic",
+        "severe_toxic",
+        "obscene",
+        "threat",
+        "insult",
+        "identity_hate"
+      ],
+      "n_train": 143364,
+      "n_dev": 15930,
+      "n_test": 63928,
+      "n_test_expected": 63928,
+      "n_params": 66367494,
+      "device": "cuda",
+      "limit": 0,
+      "single_shot": true,
+      "env": {
+        "python": "3.14.2",
+        "torch": "2.14.1+cu126",
+        "cuda_available": true,
+        "cuda_version": "12.6",
+        "device": "cuda",
+        "gpu": "NVIDIA A10",
+        "transformers": "5.23.0"
+      },
+      "model_name": "distilbert-base-uncased",
+      "tokenizer": "BertTokenizer",
+      "vocab_size": 30522,
+      "tokenize_s": 38.6
+    },
+    "label_order": [
+      "toxic",
+      "severe_toxic",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_hate"
+    ],
+    "thresholds": {
+      "toxic": 0.56,
+      "severe_toxic": 0.35,
+      "obscene": 0.41,
+      "threat": 0.27,
+      "insult": 0.36,
+      "identity_hate": 0.22
+    },
+    "threshold_tuning": "dev, per label, maximize F1 on config.THRESHOLD_GRID",
+    "frozen": true,
+    "retrained": false
+  },
+  "env": {
+    "python": "3.14.3",
+    "numpy": "2.4.2",
+    "sklearn": "1.9.1",
+    "torch": "not used",
+    "transformers": "not used",
+    "device": "cpu"
+  },
+  "metrics": {
+    "accuracy": 0.9262397991211551,
+    "binary_accuracy_mean": 0.9842226407198158,
+    "macro_f1": 0.6866463927095862,
+    "micro_f1": 0.7921146953405018,
+    "mean_roc_auc": 0.9911980464437593,
+    "thresholds": {
+      "toxic": 0.56,
+      "severe_toxic": 0.35,
+      "obscene": 0.41,
+      "threat": 0.27,
+      "insult": 0.36,
+      "identity_hate": 0.22
+    },
+    "per_label": {
+      "toxic": {
+        "precision": 0.8522033898305085,
+        "recall": 0.8231827111984283,
+        "f1": 0.8374417055296469,
+        "roc_auc": 0.9891024031275593,
+        "accuracy": 0.9693659761456371,
+        "threshold": 0.56
+      },
+      "severe_toxic": {
+        "precision": 0.45493562231759654,
+        "recall": 0.6503067484662577,
+        "f1": 0.5353535353535352,
+        "roc_auc": 0.992417182583333,
+        "accuracy": 0.9884494664155681,
+        "threshold": 0.35
+      },
+      "obscene": {
+        "precision": 0.7939914163090128,
+        "recall": 0.8904933814681107,
+        "f1": 0.8394781622234827,
+        "roc_auc": 0.9944960931338923,
+        "accuracy": 0.9822347771500314,
+        "threshold": 0.41
+      },
+      "threat": {
+        "precision": 0.7317073170731707,
+        "recall": 0.5172413793103449,
+        "f1": 0.606060606060606,
+        "roc_auc": 0.99111208634594,
+        "accuracy": 0.9975517890772128,
+        "threshold": 0.27
+      },
+      "insult": {
+        "precision": 0.7048319327731093,
+        "recall": 0.8602564102564103,
+        "f1": 0.7748267898383372,
+        "roc_auc": 0.9897734619615808,
+        "accuracy": 0.975517890772128,
+        "threshold": 0.36
+      },
+      "identity_hate": {
+        "precision": 0.4825174825174825,
+        "recall": 0.5798319327731093,
+        "f1": 0.5267175572519084,
+        "roc_auc": 0.9902870515102504,
+        "accuracy": 0.9922159447583176,
+        "threshold": 0.22
+      }
+    },
+    "confusion": {
+      "toxic": [
+        14185,
+        218,
+        270,
+        1257
+      ],
+      "severe_toxic": [
+        15640,
+        127,
+        57,
+        106
+      ],
+      "obscene": [
+        14907,
+        192,
+        91,
+        740
+      ],
+      "threat": [
+        15861,
+        11,
+        28,
+        30
+      ],
+      "insult": [
+        14869,
+        281,
+        109,
+        671
+      ],
+      "identity_hate": [
+        15737,
+        74,
+        50,
+        69
+      ]
+    },
+    "support": {
+      "toxic": 1527,
+      "severe_toxic": 163,
+      "obscene": 831,
+      "threat": 58,
+      "insult": 780,
+      "identity_hate": 119
+    },
+    "n": 15930
+  },
+  "provenance": {
+    "model": "distilbert-base-uncased",
+    "created_at": "2026-11-26T14:49:06Z",
+    "method2_provenance": "Frozen outputs of a fine-tuned distilbert-base-uncased (2 epochs, lr 2e-5, batch 32, max_len 256), trained 2026-11-26 on the same train split by the same authors in the earlier course project. This submission re-scores the saved dev/test probabilities; it does not retrain the encoder.",
+    "threshold_check": {
+      "stored": [
+        0.56,
+        0.35,
+        0.41,
+        0.27,
+        0.36,
+        0.22
+      ],
+      "rederived": [
+        0.56,
+        0.35,
+        0.41,
+        0.27,
+        0.36,
+        0.22
+      ],
+      "abs_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_abs_diff": 0.0,
+      "tolerance": 0.011,
+      "matched": true,
+      "grid": "config.THRESHOLD_GRID (0.05..0.95 step 0.01)",
+      "comparison": {
+        "toxic": {
+          "stored": 0.56,
+          "rederived": 0.56,
+          "abs_diff": 0.0
+        },
+        "severe_toxic": {
+          "stored": 0.35,
+          "rederived": 0.35,
+          "abs_diff": 0.0
+        },
+        "obscene": {
+          "stored": 0.41,
+          "rederived": 0.41,
+          "abs_diff": 0.0
+        },
+        "threat": {
+          "stored": 0.27,
+          "rederived": 0.27,
+          "abs_diff": 0.0
+        },
+        "insult": {
+          "stored": 0.36,
+          "rederived": 0.36,
+          "abs_diff": 0.0
+        },
+        "identity_hate": {
+          "stored": 0.22,
+          "rederived": 0.22,
+          "abs_diff": 0.0
+        }
+      }
+    },
+    "dev_reference": {
+      "macro_f1_at_stored_thresholds": 0.6866463927095862,
+      "macro_f1_at_rederived_thresholds": 0.6866463927095862,
+      "macro_f1_by_label_at_stored": {
+        "toxic": 0.8374417055296469,
+        "severe_toxic": 0.5353535353535352,
+        "obscene": 0.8394781622234827,
+        "threat": 0.606060606060606,
+        "insult": 0.7748267898383372,
+        "identity_hate": 0.5267175572519084
+      }
+    }
+  },
+  "notes": "Frozen outputs of a fine-tuned distilbert-base-uncased (2 epochs, lr 2e-5, batch 32, max_len 256), trained 2026-11-26 on the same train split by the same authors in the earlier course project. This submission re-scores the saved dev/test probabilities; it does not retrain the encoder. Original run: distilbert-base-uncased, created_at 2026-11-26T14:49:06Z, run_name 'final_bert', n_train=143364, n_dev=15930, n_test=63928. Thresholds were tuned on dev (15,930 rows) with config.THRESHOLD_GRID and are applied unchanged to test; re-deriving them here matches the stored array within 0.0000 (tolerance 0.011). The test split was scored once, with these dev-tuned thresholds. Accuracy is subset (exact-match) accuracy; binary_accuracy_mean is the mean per-label binary accuracy."
+}

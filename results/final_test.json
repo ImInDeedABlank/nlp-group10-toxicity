@@ -1,0 +1,494 @@
+{
+  "run_name": "final_test",
+  "method": "comparison: tfidf_logreg vs bert_frozen",
+  "created_at": "2026-11-29T15:38:43+00:00",
+  "split": "test",
+  "n": 63928,
+  "config": {
+    "label_order": [
+      "toxic",
+      "severe_toxic",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_hate"
+    ],
+    "tfidf_json": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\tfidf_test.json",
+    "bert_json": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\bert_test.json",
+    "tfidf_npz": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\predictions\\tfidf_test.npz",
+    "bert_npz": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\predictions\\final_bert.npz",
+    "tfidf_thresholds": {
+      "toxic": 0.27,
+      "severe_toxic": 0.09,
+      "obscene": 0.23,
+      "threat": 0.07,
+      "insult": 0.2,
+      "identity_hate": 0.23
+    },
+    "bert_thresholds": {
+      "toxic": 0.56,
+      "severe_toxic": 0.35,
+      "obscene": 0.41,
+      "threat": 0.27,
+      "insult": 0.36,
+      "identity_hate": 0.22
+    },
+    "threshold_protocol": "per label, tuned on dev, applied unchanged to test",
+    "delta_convention": "tfidf minus bert"
+  },
+  "env": {
+    "python": "3.14.3",
+    "numpy": "2.4.2",
+    "sklearn": "1.9.1",
+    "torch": "not used",
+    "transformers": "not used",
+    "device": "cpu"
+  },
+  "methods": {
+    "tfidf_logreg": {
+      "run_name": "tfidf_test",
+      "source_json": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\tfidf_test.json",
+      "source_npz": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\predictions\\tfidf_test.npz",
+      "metrics": {
+        "accuracy": 0.8708077837567263,
+        "binary_accuracy_mean": 0.9677449630834688,
+        "macro_f1": 0.5521445498786292,
+        "micro_f1": 0.6365025267363967,
+        "mean_roc_auc": 0.9745633401467032,
+        "thresholds": {
+          "toxic": 0.27,
+          "severe_toxic": 0.09,
+          "obscene": 0.23,
+          "threat": 0.07,
+          "insult": 0.2,
+          "identity_hate": 0.23
+        },
+        "per_label": {
+          "toxic": {
+            "precision": 0.5522320926571461,
+            "recall": 0.8066688567674113,
+            "f1": 0.655630465255991,
+            "roc_auc": 0.9587909343233317,
+            "accuracy": 0.9192998373169816,
+            "threshold": 0.27
+          },
+          "severe_toxic": {
+            "precision": 0.22250639386189258,
+            "recall": 0.7111716621253406,
+            "f1": 0.33896103896103896,
+            "roc_auc": 0.9823996875365325,
+            "accuracy": 0.9840758353147291,
+            "threshold": 0.09
+          },
+          "obscene": {
+            "precision": 0.6452686638135996,
+            "recall": 0.7357007319056655,
+            "f1": 0.6875237492083597,
+            "roc_auc": 0.9718136648337957,
+            "accuracy": 0.9614097109247904,
+            "threshold": 0.23
+          },
+          "threat": {
+            "precision": 0.4197952218430034,
+            "recall": 0.5829383886255924,
+            "f1": 0.48809523809523814,
+            "roc_auc": 0.9909166622223997,
+            "accuracy": 0.9959642097359529,
+            "threshold": 0.07
+          },
+          "insult": {
+            "precision": 0.5661914460285132,
+            "recall": 0.7305109489051095,
+            "f1": 0.6379398266190719,
+            "roc_auc": 0.9661402565427473,
+            "accuracy": 0.9555750218996371,
+            "threshold": 0.2
+          },
+          "identity_hate": {
+            "precision": 0.5732142857142857,
+            "recall": 0.4508426966292135,
+            "f1": 0.5047169811320754,
+            "roc_auc": 0.9773188354214124,
+            "accuracy": 0.9901451633087223,
+            "threshold": 0.23
+          }
+        },
+        "confusion": {
+          "toxic": [
+            53858,
+            3982,
+            1177,
+            4911
+          ],
+          "severe_toxic": [
+            62649,
+            912,
+            106,
+            261
+          ],
+          "obscene": [
+            58747,
+            1492,
+            975,
+            2714
+          ],
+          "threat": [
+            63547,
+            170,
+            88,
+            123
+          ],
+          "insult": [
+            58586,
+            1917,
+            923,
+            2502
+          ],
+          "identity_hate": [
+            62977,
+            239,
+            391,
+            321
+          ]
+        },
+        "support": {
+          "toxic": 6088,
+          "severe_toxic": 367,
+          "obscene": 3689,
+          "threat": 211,
+          "insult": 3425,
+          "identity_hate": 712
+        },
+        "n": 63928
+      }
+    },
+    "bert_frozen": {
+      "run_name": "bert_test",
+      "source_json": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\bert_test.json",
+      "source_npz": "D:\\NPL_Proj\\nlp-group10-toxicity\\results\\predictions\\final_bert.npz",
+      "metrics": {
+        "accuracy": 0.8686021774496309,
+        "binary_accuracy_mean": 0.9665978392358069,
+        "macro_f1": 0.58321074933938,
+        "micro_f1": 0.6571581482472572,
+        "mean_roc_auc": 0.9845361295097712,
+        "thresholds": {
+          "toxic": 0.56,
+          "severe_toxic": 0.35,
+          "obscene": 0.41,
+          "threat": 0.27,
+          "insult": 0.36,
+          "identity_hate": 0.22
+        },
+        "per_label": {
+          "toxic": {
+            "precision": 0.542046904131096,
+            "recall": 0.9073587385019711,
+            "f1": 0.6786657657104244,
+            "roc_auc": 0.9726630074490688,
+            "accuracy": 0.9181735702665499,
+            "threshold": 0.56
+          },
+          "severe_toxic": {
+            "precision": 0.2774451097804391,
+            "recall": 0.7574931880108992,
+            "f1": 0.4061358655953251,
+            "roc_auc": 0.9896836427423856,
+            "accuracy": 0.987282567888875,
+            "threshold": 0.35
+          },
+          "obscene": {
+            "precision": 0.5569805789666544,
+            "recall": 0.8240715641095148,
+            "f1": 0.6646988083524653,
+            "roc_auc": 0.9798715108212825,
+            "accuracy": 0.9520241521711926,
+            "threshold": 0.41
+          },
+          "threat": {
+            "precision": 0.42857142857142855,
+            "recall": 0.5687203791469194,
+            "f1": 0.48879837067209775,
+            "roc_auc": 0.9944328025725723,
+            "accuracy": 0.9960737079214116,
+            "threshold": 0.27
+          },
+          "insult": {
+            "precision": 0.5618709295441089,
+            "recall": 0.8312408759124088,
+            "f1": 0.6705134243994347,
+            "roc_auc": 0.9799705003467887,
+            "accuracy": 0.956232011012389,
+            "threshold": 0.36
+          },
+          "identity_hate": {
+            "precision": 0.5340909090909091,
+            "recall": 0.6601123595505618,
+            "f1": 0.5904522613065327,
+            "roc_auc": 0.9905953131265304,
+            "accuracy": 0.9898010261544238,
+            "threshold": 0.22
+          }
+        },
+        "confusion": {
+          "toxic": [
+            53173,
+            4667,
+            564,
+            5524
+          ],
+          "severe_toxic": [
+            62837,
+            724,
+            89,
+            278
+          ],
+          "obscene": [
+            57821,
+            2418,
+            649,
+            3040
+          ],
+          "threat": [
+            63557,
+            160,
+            91,
+            120
+          ],
+          "insult": [
+            58283,
+            2220,
+            578,
+            2847
+          ],
+          "identity_hate": [
+            62806,
+            410,
+            242,
+            470
+          ]
+        },
+        "support": {
+          "toxic": 6088,
+          "severe_toxic": 367,
+          "obscene": 3689,
+          "threat": 211,
+          "insult": 3425,
+          "identity_hate": 712
+        },
+        "n": 63928
+      }
+    }
+  },
+  "metrics": {
+    "accuracy": 0.8686021774496309,
+    "binary_accuracy_mean": 0.9665978392358069,
+    "macro_f1": 0.58321074933938,
+    "micro_f1": 0.6571581482472572,
+    "mean_roc_auc": 0.9845361295097712,
+    "thresholds": {
+      "toxic": 0.56,
+      "severe_toxic": 0.35,
+      "obscene": 0.41,
+      "threat": 0.27,
+      "insult": 0.36,
+      "identity_hate": 0.22
+    },
+    "per_label": {
+      "toxic": {
+        "precision": 0.542046904131096,
+        "recall": 0.9073587385019711,
+        "f1": 0.6786657657104244,
+        "roc_auc": 0.9726630074490688,
+        "accuracy": 0.9181735702665499,
+        "threshold": 0.56
+      },
+      "severe_toxic": {
+        "precision": 0.2774451097804391,
+        "recall": 0.7574931880108992,
+        "f1": 0.4061358655953251,
+        "roc_auc": 0.9896836427423856,
+        "accuracy": 0.987282567888875,
+        "threshold": 0.35
+      },
+      "obscene": {
+        "precision": 0.5569805789666544,
+        "recall": 0.8240715641095148,
+        "f1": 0.6646988083524653,
+        "roc_auc": 0.9798715108212825,
+        "accuracy": 0.9520241521711926,
+        "threshold": 0.41
+      },
+      "threat": {
+        "precision": 0.42857142857142855,
+        "recall": 0.5687203791469194,
+        "f1": 0.48879837067209775,
+        "roc_auc": 0.9944328025725723,
+        "accuracy": 0.9960737079214116,
+        "threshold": 0.27
+      },
+      "insult": {
+        "precision": 0.5618709295441089,
+        "recall": 0.8312408759124088,
+        "f1": 0.6705134243994347,
+        "roc_auc": 0.9799705003467887,
+        "accuracy": 0.956232011012389,
+        "threshold": 0.36
+      },
+      "identity_hate": {
+        "precision": 0.5340909090909091,
+        "recall": 0.6601123595505618,
+        "f1": 0.5904522613065327,
+        "roc_auc": 0.9905953131265304,
+        "accuracy": 0.9898010261544238,
+        "threshold": 0.22
+      }
+    },
+    "confusion": {
+      "toxic": [
+        53173,
+        4667,
+        564,
+        5524
+      ],
+      "severe_toxic": [
+        62837,
+        724,
+        89,
+        278
+      ],
+      "obscene": [
+        57821,
+        2418,
+        649,
+        3040
+      ],
+      "threat": [
+        63557,
+        160,
+        91,
+        120
+      ],
+      "insult": [
+        58283,
+        2220,
+        578,
+        2847
+      ],
+      "identity_hate": [
+        62806,
+        410,
+        242,
+        470
+      ]
+    },
+    "support": {
+      "toxic": 6088,
+      "severe_toxic": 367,
+      "obscene": 3689,
+      "threat": 211,
+      "insult": 3425,
+      "identity_hate": 712
+    },
+    "n": 63928
+  },
+  "metrics_reflect": "bert_frozen",
+  "per_label_delta": {
+    "toxic": {
+      "f1": -0.02303530045443336,
+      "precision": 0.010185188526050104,
+      "recall": -0.10068988173455984,
+      "roc_auc": -0.013872073125737017,
+      "accuracy": 0.0011262670504317285
+    },
+    "severe_toxic": {
+      "f1": -0.06717482663428614,
+      "precision": -0.05493871591854654,
+      "recall": -0.0463215258855586,
+      "roc_auc": -0.007283955205853121,
+      "accuracy": -0.003206732574145943
+    },
+    "obscene": {
+      "f1": 0.02282494085589437,
+      "precision": 0.08828808484694517,
+      "recall": -0.08837083220384923,
+      "roc_auc": -0.008057845987486822,
+      "accuracy": 0.009385558753597811
+    },
+    "threat": {
+      "f1": -0.0007031325768596108,
+      "precision": -0.008776206728425162,
+      "recall": 0.014218009478673022,
+      "roc_auc": -0.0035161403501725585,
+      "accuracy": -0.00010949818545868961
+    },
+    "insult": {
+      "f1": -0.03257359778036284,
+      "precision": 0.0043205164844043464,
+      "recall": -0.10072992700729932,
+      "roc_auc": -0.013830243804041409,
+      "accuracy": -0.0006569891127519156
+    },
+    "identity_hate": {
+      "f1": -0.0857352801744573,
+      "precision": 0.039123376623376616,
+      "recall": -0.2092696629213483,
+      "roc_auc": -0.013276477705117973,
+      "accuracy": 0.000344137154298485
+    }
+  },
+  "headline": {
+    "tfidf": {
+      "macro_f1": 0.5521445498786292,
+      "accuracy": 0.8708077837567263,
+      "binary_accuracy_mean": 0.9677449630834688,
+      "micro_f1": 0.6365025267363967,
+      "mean_roc_auc": 0.9745633401467032
+    },
+    "bert": {
+      "macro_f1": 0.58321074933938,
+      "accuracy": 0.8686021774496309,
+      "binary_accuracy_mean": 0.9665978392358069,
+      "micro_f1": 0.6571581482472572,
+      "mean_roc_auc": 0.9845361295097712
+    },
+    "delta": {
+      "macro_f1": -0.031066199460750843,
+      "accuracy": 0.0022056063070954313,
+      "binary_accuracy_mean": 0.0011471238476619128,
+      "micro_f1": -0.020655621510860422,
+      "mean_roc_auc": -0.009972789363068002
+    }
+  },
+  "checks": {
+    "ids_identical": true,
+    "same_n": true,
+    "n_expected": 63928,
+    "gold_identical": true,
+    "json_agreement": {
+      "tfidf": {
+        "abs_diff": {
+          "accuracy": 0.0,
+          "binary_accuracy_mean": 0.0,
+          "macro_f1": 0.0,
+          "micro_f1": 0.0,
+          "mean_roc_auc": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "matches": true
+      },
+      "bert": {
+        "abs_diff": {
+          "accuracy": 0.0,
+          "binary_accuracy_mean": 0.0,
+          "macro_f1": 0.0,
+          "micro_f1": 0.0,
+          "mean_roc_auc": 0.0
+        },
+        "max_abs_diff": 0.0,
+        "matches": true
+      }
+    }
+  },
+  "notes": "Both methods were scored on the same 63,928 test rows (identical ids, element-for-element, asserted at write time) with dev-tuned thresholds; the test labels were touched once, for this single scoring pass. Per-label delta = TF-IDF minus frozen BERT, per metric, so a positive F1 delta means TF-IDF is better on that label (macro-F1 delta: -0.0311; frozen BERT is higher on macro-F1). Accuracy is subset (exact-match across all six labels) accuracy; binary_accuracy_mean is the mean per-label binary accuracy and is the looser reading. Method 2 provenance: Frozen outputs of a fine-tuned distilbert-base-uncased (2 epochs, lr 2e-5, batch 32, max_len 256), trained 2026-11-26 on the same train split by the same authors in the earlier course project. This submission re-scores the saved dev/test probabilities; it does not retrain the encoder. All metrics were recomputed from the two probability arrays with src.metrics; the numbers already stored in the input JSONs were cross-checked, not trusted."
+}
