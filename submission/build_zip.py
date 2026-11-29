@@ -3,8 +3,9 @@
 Packages exactly what the brief asks for (page 5): the appendix, the report in
 Word and PDF, the slides, the executed notebook and the supporting code, plus a
 file containing the GitHub link. Deliberately excluded: the raw and processed
-datasets (~130 MB, rebuilt by ``python -m src.data``) and anything under
-``.git``.
+datasets (~130 MB, rebuilt by ``python -m src.data``; only the small committed
+``data/stats.json`` is packaged) and anything under ``.git``. The fitted Method 1
+artifact is packaged because the notebook's Try-it cell loads it.
 
     python submission/build_zip.py
 """
@@ -39,6 +40,11 @@ REQUIRED = [
     "examples/saleh.json",
     "examples/mahdi.json",
     "examples/ammar.json",
+    # The notebook's Setup cell checks these two and the Try-it cell loads the
+    # artifact; without them "Restart and Run All" fails (or silently skips the
+    # demo), so the ZIP would not be self-contained.
+    "data/stats.json",
+    "artifacts/tfidf_lr.joblib",
 ]
 
 DIRS = [
@@ -56,6 +62,9 @@ DIRS = [
 
 SKIP_NAMES = {".DS_Store", "Thumbs.db"}
 SKIP_DIRS = {"__pycache__", ".git", ".ipynb_checkpoints"}
+# report.md is the long working draft with intentional placeholder markers; the
+# print source (report_print.md), the DOCX and the PDF are the submitted paths.
+SKIP_REL = {"report/report.md"}
 
 
 def iter_dir(path: Path):
@@ -81,6 +90,8 @@ def main() -> int:
         for item in iter_dir(ROOT / d):
             rel = item.relative_to(ROOT).as_posix()
             if rel.endswith("Group10_Project.zip") or rel == "submission/build_zip.py":
+                continue
+            if rel in SKIP_REL:
                 continue
             entries.setdefault(rel, item)
 
