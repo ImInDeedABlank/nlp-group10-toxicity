@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:27:42+00:00",
+  "generated_at": "2026-11-29T18:10:08+00:00",
   "source": {
     "dataset_id": "thesofakillers/jigsaw-toxic-comment-classification-challenge",
     "revision": "main",
@@ -30,7 +30,7 @@
     "url_token": "__url__",
     "ip_token": "__ip__",
     "lowercased_in_text": false,
-    "lowercase_note": "LSTM tokenizer should lowercase via lower_text=True; BERT needs case.",
+    "lowercase_note": "text keeps case; distilbert-base-uncased lower-cases in its tokenizer and the TF-IDF vectoriser lower-cases with lowercase=True.",
     "empty_text_dropped": true,
     "duplicate_text_dropped": "keep first, case-sensitive match on cleaned text"
   },
@@ -212,7 +212,7 @@
     "basis": "cleaned official train split (= final train + dev)",
     "rows_compared": 159294,
     "tolerance": {
-      "count_abs": "max(5, 1% of claim)",
+      "count_abs": "max(5, 1% of reference)",
       "pct_pp": 0.25
     },
     "rows": [
@@ -356,12 +356,12 @@
     "max_train_dev_rate_delta": 0.001458
   },
   "paths": {
-    "raw_dir": "D:\\NPL_Proj\\nlp-group10-toxicity\\data\\raw",
+    "raw_dir": "data/raw",
     "processed": {
-      "train": "D:\\NPL_Proj\\nlp-group10-toxicity\\data\\processed\\train.parquet",
-      "dev": "D:\\NPL_Proj\\nlp-group10-toxicity\\data\\processed\\dev.parquet",
-      "test": "D:\\NPL_Proj\\nlp-group10-toxicity\\data\\processed\\test.parquet"
+      "train": "data/processed/train.parquet",
+      "dev": "data/processed/dev.parquet",
+      "test": "data/processed/test.parquet"
     },
-    "stats": "D:\\NPL_Proj\\nlp-group10-toxicity\\data\\stats.json"
+    "stats": "data/stats.json"
   }
 }

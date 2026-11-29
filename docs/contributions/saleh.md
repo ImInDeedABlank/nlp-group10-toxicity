@@ -12,7 +12,7 @@
 | Path | Workstream |
 |---|---|
 | `src/data.py` | data pipeline: download, cleaning, split, stats |
-| `src/text.py` | tokenisation / vocabulary helpers |
+| `src/text.py` | tokenisation / vocabulary helpers (not created: cleaning lives in `src/data.py`, tokenisation in each method) |
 | `scripts/check_split_alignment.py` | split-alignment check |
 | `tests/test_data.py` | data invariants |
 | `src/inference.py` | Try-it predictor |
@@ -36,13 +36,17 @@ shared starting point and is repeated in all three journals.
 | Date | What was done | Artefact | Commit |
 |---|---|---|---|
 | 2026-11-29 | repository scaffold and contract (Ammar) | `SPEC.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md` | 379bb83 |
+| 2026-11-29 | local setup on own machine (macOS): Python 3.14.4 venv with the pinned `requirements.txt`, repository-local git identity, branch `feat/data-saleh` | local setup only | - |
+| 2026-11-29 | ran `python -m src.data` from a fresh download. The first attempt failed with `CERTIFICATE_VERIFY_FAILED` (python.org Python on macOS has no CA bundle until "Install Certificates.command" is run); re-ran with `SSL_CERT_FILE=/etc/ssl/cert.pem`. SHA-256 digests, raw rows (159,571 / 153,164 / 153,164), drops (277 / 50) and split (143,364 / 15,930 / 63,928) identical to the committed file; `scripts/check_split_alignment.py` and `tests/test_data.py` OK | `data/stats.json` | 8e722f3 |
+| 2026-11-29 | fixed `src/data.py`: `stats.json` recorded the builder's absolute `D:\...` paths (now repo-relative); `lowercase_note` and `clean()` said "BERT needs case" and referred to an LSTM (Method 2 is uncased DistilBERT); the dev-share sanity check ignored `dev_frac`; `LABELS`/paths/seed now come from `src.config`; a TLS failure prints the fix. Added a `tests/test_data.py` check for repo-relative paths. Parquet files byte-identical before and after | `src/data.py`, `tests/test_data.py` | a2c13e0 |
+| 2026-11-29 | checked the facts in `docs/errors/saleh.md` against `final_bert.npz`, `tfidf_test.npz`, `test.parquet` and `data/raw/test_labels.csv`: id `a448568aa783a5d7` at position 41187, gold `toxic`+`threat`+`insult`, all 12 probabilities, both threshold sets, the 0.5614 insult-threat gap, 211 `threat` positives (0.33%) and Method 2 `threat` recall 0.569 match. The trailing "for" is in the official `test.csv`, not produced by cleaning | `docs/errors/saleh.md` (explanation still to be rewritten in my own words) | - |
 | <fill> | <fill> | <fill> | <fill> |
 | <fill> | <fill> | <fill> | <fill> |
 | <fill> | <fill> | <fill> | <fill> |
-| <fill> | <fill> | <fill> | <fill> |
-| <fill> | <fill> | <fill> | <fill> |
-| <fill> | <fill> | <fill> | <fill> |
-| <fill> | <fill> | <fill> | <fill> |
+
+The 2026-11-29 rows after the scaffold row were carried out with an AI coding
+assistant (Claude Code) on Saleh's machine and GitHub account. Saleh must read
+the diff and be able to explain each change before signing this journal.
 
 Prompts for the empty rows (replace with what actually happened, or delete the
 row): writing `src/data.py`; running the download and checking `data/stats.json`;

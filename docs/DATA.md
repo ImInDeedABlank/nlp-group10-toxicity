@@ -2,7 +2,7 @@
 
 A short data card describing the data this repository trains and evaluates on.
 Every figure below is taken from `data/stats.json` (generated
-2026-11-29T15:27:42+00:00) and is reproducible with `python -m src.data`.
+2026-11-29T18:10:08+00:00) and is reproducible with `python -m src.data`.
 
 > **Provenance.** The acquisition, cleaning and split pipeline described here is
 > **reused from the authors' earlier Deep Learning course project (ARTI502)**, the same project that
