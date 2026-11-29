@@ -1,7 +1,19 @@
 {
   "author": "Ammar Bunajmah",
   "student_id": "2230006622",
-  "created": "<<TBD: YYYY-MM-DD>>",
-  "examples": [],
-  "_todo": "add exactly two original labelled examples, not taken from the dataset"
+  "created": "2026-11-29",
+  "status": "AI-DRAFT - Ammar must confirm or replace before submission",
+  "rules": "Two original comments written for this project, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line.",
+  "examples": [
+    {
+      "text": "People like you should go back to where you came from.",
+      "labels": ["toxic", "identity_hate"],
+      "why": "Hostility aimed at a group with no slur and no profanity: the case a lexical model is most likely to miss."
+    },
+    {
+      "text": "Great job breaking the template again, genius.",
+      "labels": ["toxic", "insult"],
+      "why": "Sarcasm: positive surface words carrying a negative judgement of the person."
+    }
+  ]
 }

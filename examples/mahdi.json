@@ -1,7 +1,19 @@
 {
   "author": "Mahdi Alkhamis",
   "student_id": "2230006859",
-  "created": "<<TBD: YYYY-MM-DD>>",
-  "examples": [],
-  "_todo": "add exactly two original labelled examples, not taken from the dataset"
+  "created": "2026-11-29",
+  "status": "AI-DRAFT - Mahdi must confirm or replace before submission",
+  "rules": "Two original comments written for this project, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line.",
+  "examples": [
+    {
+      "text": "I am not calling you stupid, I am saying that edit was stupid.",
+      "labels": [],
+      "why": "The insult word appears but is denied and re-scoped: a bag-of-words model tends to fire on 'stupid' regardless."
+    },
+    {
+      "text": "Keep reverting my edits and someone might pay you a visit.",
+      "labels": ["toxic", "threat"],
+      "why": "An implicit threat with no violent keyword: the danger is in the implication."
+    }
+  ]
 }

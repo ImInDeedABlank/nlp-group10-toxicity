@@ -1,0 +1,27 @@
+NLP Group 10 - source code repository
+https://github.com/ImInDeedABlank/nlp-group10-toxicity
+
+Public repository, default branch: main.
+
+The notebook is the main code submission:
+  notebooks/Group10_NLP.ipynb   (executed, outputs saved)
+
+How to reproduce on a fresh machine:
+  1. git clone https://github.com/ImInDeedABlank/nlp-group10-toxicity.git
+  2. cd nlp-group10-toxicity
+  3. python -m pip install -r requirements.txt
+  4. python -m src.data            # downloads the Jigsaw CSVs (~130 MB) once
+  5. python scripts/check_split_alignment.py
+  6. python -m src.tfidf --mode dev
+     python -m src.tfidf --mode final
+  7. python -m src.bert_frozen --npz results/predictions/final_bert.npz --out results/bert_test.json
+  8. python -m src.evaluate --tfidf results/tfidf_test.json --bert results/bert_test.json --out results/final_test.json
+  9. python scripts/make_notebook.py --execute
+
+Method 2 (fine-tuned DistilBERT) is NOT retrained by any of these steps: it is
+scored from the probabilities committed in results/predictions/final_bert.npz.
+
+Members:
+  Saleh Alnabbat  2230002430  @Lal7-91        data pipeline, splits, Try-it
+  Mahdi Alkhamis  2230006859  @Psycodem       Method 1, TF-IDF + logistic regression
+  Ammar Bunajmah  2230006622  @ImInDeedABlank Method 2, evaluation and comparison

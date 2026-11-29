@@ -1,7 +1,19 @@
 {
   "author": "Saleh Alnabbat",
   "student_id": "2230002430",
-  "created": "<<TBD: YYYY-MM-DD>>",
-  "examples": [],
-  "_todo": "add exactly two original labelled examples, not taken from the dataset"
+  "created": "2026-11-29",
+  "status": "AI-DRAFT - Saleh must confirm or replace before submission",
+  "rules": "Two original comments written for this project, NOT taken from the Jigsaw dataset. Labels use the six Jigsaw labels. `why` explains the labelling decision in one line.",
+  "examples": [
+    {
+      "text": "Thanks for fixing the citation on that page, it reads much better now.",
+      "labels": [],
+      "why": "Polite, no profanity, no target: a clean comment that a model should leave alone."
+    },
+    {
+      "text": "This whole article is garbage and whoever wrote it is an idiot.",
+      "labels": ["toxic", "insult"],
+      "why": "Personal insult with no protected group involved: offensive, not hate speech."
+    }
+  ]
 }
