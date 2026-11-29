@@ -167,10 +167,9 @@ Every performance number below is read at build time from `results/final_test.js
 
 **Do not claim:** no DistilBERT inference is shown, no model is trained live, and the demo does not call the test set. It is a saved Method 1 model predicting new text.
 
-## 5. Rebuilding this deck
+## 5. Deck status
 
-```powershell
-& "C:\Users\ammar\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" slides/build_slides.py
-```
-
-The script regenerates `slides/Group10_Slides.pptx` **and** this file from `results/final_test.json` and the other committed result files, and fails loudly if a number no longer matches the deck.
+The deck and these speaker notes are committed artefacts: `slides/Group10_Slides.pptx`
+(8 slides, 16:9) and this file. Every number in the notes is copied from the
+committed result files listed in section 2; if a number changes, update the deck
+and these notes together.

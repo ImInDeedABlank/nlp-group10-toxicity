@@ -1,8 +1,8 @@
 # Slide plan - NLP Group 10 (12 minutes)
 
-**This supersedes the earlier 10-minute draft of this file.** The deck is built
-by `slides/build_slides.py`, the spoken script is `slides/speaker_notes.md`, and
-the delivered file is `slides/Group10_Slides.pptx` (8 slides, 16:9).
+**This supersedes the earlier 10-minute draft of this file.** The delivered deck
+is `slides/Group10_Slides.pptx` (8 slides, 16:9) and the spoken script is
+`slides/speaker_notes.md`.
 
 Every slide carries a footer naming who prepared and presents it, so the
 "every member must speak" requirement is visible on the slides themselves.
