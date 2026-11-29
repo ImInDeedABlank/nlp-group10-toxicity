@@ -1,0 +1,34 @@
+# Code ownership — NLP Group 10
+
+# Path patterns are matched top-down; the last matching pattern wins.
+# Owners are the three student accounts, so GitHub requests the right reviewer
+# automatically and the ownership map is visible in the repository itself.
+
+*                                   @ImInDeedABlank
+
+# Saleh Alnabbat (2230002430) — data pipeline, splits, Try-it cell
+/src/labels.py                      @Lal7-91
+/src/data.py                        @Lal7-91
+/data/                              @Lal7-91
+/notebooks/                         @Lal7-91
+/tests/test_data.py                 @Lal7-91
+/examples/saleh.json                @Lal7-91
+
+# Mahdi Alkhamis (2230006859) — Method 1, TF-IDF + logistic regression
+/src/tfidf.py                       @Psycodem
+/tests/test_tfidf.py                @Psycodem
+/results/tfidf*                     @Psycodem
+/examples/mahdi.json                @Psycodem
+
+# Ammar Bunajmah (2230006622) — Method 2, pretrained language model + evaluation
+/src/bert_model.py                  @ImInDeedABlank
+/src/evaluate.py                    @ImInDeedABlank
+/src/inference.py                   @ImInDeedABlank
+/results/final_test.json            @ImInDeedABlank
+/examples/ammar.json                @ImInDeedABlank
+
+# Shared: report, slides, error analyses, documentation
+/report/                            @Lal7-91 @Psycodem @ImInDeedABlank
+/slides/                            @Lal7-91 @Psycodem @ImInDeedABlank
+/docs/                              @Lal7-91 @Psycodem @ImInDeedABlank
+/.github/                           @ImInDeedABlank
