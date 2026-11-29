@@ -1,4 +1,4 @@
-﻿"""Build Group10_Project.zip for Blackboard submission.
+"""Build Group10_Project.zip for Blackboard submission.
 
 Packages exactly what the brief asks for (page 5): the appendix, the report in
 Word and PDF, the slides, the executed notebook and the supporting code, plus a
@@ -48,6 +48,7 @@ DIRS = [
     "docs",
     "figures",
     "report",
+    "slides",
     "results",
     "examples",
     "submission",
