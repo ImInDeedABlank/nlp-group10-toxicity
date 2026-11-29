@@ -1,0 +1,247 @@
+{
+  "run_name": "tfidf_dev",
+  "method": "tfidf_logreg",
+  "created_at": "2026-11-29T15:35:36+00:00",
+  "split": "dev",
+  "n": 15930,
+  "config": {
+    "model": "TfidfVectorizer + OneVsRestClassifier(LogisticRegression)",
+    "feature_set": "word 1-2 grams (TfidfVectorizer ngram_range=(1, 2)), min_df=3, sublinear_tf=True, strip_accents='unicode', lowercase=True, no cap (full vocabulary); 367,612 features on train. No character n-grams (never used).",
+    "vectorizer": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "sublinear_tf": true,
+      "strip_accents": "unicode",
+      "lowercase": true,
+      "max_features": null
+    },
+    "max_features": null,
+    "n_features": 367612,
+    "C": 2.0,
+    "c_grid": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "selection_metric": "dev macro-F1; every candidate scored with its own dev-tuned thresholds (src.metrics.tune_thresholds)",
+    "thresholds": {
+      "toxic": 0.27,
+      "severe_toxic": 0.09,
+      "obscene": 0.23,
+      "threat": 0.07,
+      "insult": 0.2,
+      "identity_hate": 0.23
+    },
+    "thresholds_tuned_on": "dev",
+    "labels": [
+      "toxic",
+      "severe_toxic",
+      "obscene",
+      "threat",
+      "insult",
+      "identity_hate"
+    ],
+    "n_train": 143364,
+    "n_dev": 15930,
+    "grid_results": [
+      {
+        "C": 0.5,
+        "macro_f1": 0.5888673841240004,
+        "micro_f1": 0.7108655616942909,
+        "accuracy": 0.9091650973006905,
+        "binary_accuracy_mean": 0.9786461602845783,
+        "mean_roc_auc": 0.9713333143197763,
+        "thresholds": {
+          "toxic": 0.25,
+          "severe_toxic": 0.08,
+          "obscene": 0.18,
+          "threat": 0.05,
+          "insult": 0.16,
+          "identity_hate": 0.09
+        },
+        "fit_seconds": 13.09
+      },
+      {
+        "C": 1.0,
+        "macro_f1": 0.6185965978065766,
+        "micro_f1": 0.7262680646075376,
+        "accuracy": 0.9124921531701192,
+        "binary_accuracy_mean": 0.979786566227244,
+        "mean_roc_auc": 0.9756625882813458,
+        "thresholds": {
+          "toxic": 0.28,
+          "severe_toxic": 0.09,
+          "obscene": 0.19,
+          "threat": 0.09,
+          "insult": 0.17,
+          "identity_hate": 0.13
+        },
+        "fit_seconds": 13.92
+      },
+      {
+        "C": 2.0,
+        "macro_f1": 0.6451608397706272,
+        "micro_f1": 0.7416690401594987,
+        "accuracy": 0.9141242937853107,
+        "binary_accuracy_mean": 0.9810211341284788,
+        "mean_roc_auc": 0.978910894039701,
+        "thresholds": {
+          "toxic": 0.27,
+          "severe_toxic": 0.09,
+          "obscene": 0.23,
+          "threat": 0.07,
+          "insult": 0.2,
+          "identity_hate": 0.23
+        },
+        "fit_seconds": 15.56
+      },
+      {
+        "C": 4.0,
+        "macro_f1": 0.6373702784577496,
+        "micro_f1": 0.7451255435544957,
+        "accuracy": 0.9150659133709981,
+        "binary_accuracy_mean": 0.9809897468089558,
+        "mean_roc_auc": 0.9787241865938979,
+        "thresholds": {
+          "toxic": 0.27,
+          "severe_toxic": 0.2,
+          "obscene": 0.21,
+          "threat": 0.15,
+          "insult": 0.17,
+          "identity_hate": 0.15
+        },
+        "fit_seconds": 14.98
+      }
+    ],
+    "timings_seconds": {
+      "vectorizer_fit": 17.08,
+      "total": 80.94
+    },
+    "test_labels_used": false
+  },
+  "env": {
+    "python": "3.14.3",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.2",
+    "pandas": "3.0.5",
+    "torch": "not used",
+    "device": "cpu"
+  },
+  "metrics": {
+    "accuracy": 0.9141242937853107,
+    "binary_accuracy_mean": 0.9810211341284788,
+    "macro_f1": 0.6451608397706272,
+    "micro_f1": 0.7416690401594987,
+    "mean_roc_auc": 0.978910894039701,
+    "thresholds": {
+      "toxic": 0.27,
+      "severe_toxic": 0.09,
+      "obscene": 0.23,
+      "threat": 0.07,
+      "insult": 0.2,
+      "identity_hate": 0.23
+    },
+    "per_label": {
+      "toxic": {
+        "precision": 0.8006872852233677,
+        "recall": 0.7629338572364113,
+        "f1": 0.7813547954393025,
+        "roc_auc": 0.9731634713189391,
+        "accuracy": 0.9590709353421217,
+        "threshold": 0.27
+      },
+      "severe_toxic": {
+        "precision": 0.40213523131672596,
+        "recall": 0.6932515337423313,
+        "f1": 0.509009009009009,
+        "roc_auc": 0.9857008950510522,
+        "accuracy": 0.9863151286880101,
+        "threshold": 0.09
+      },
+      "obscene": {
+        "precision": 0.8229426433915212,
+        "recall": 0.7942238267148014,
+        "f1": 0.8083282302510716,
+        "roc_auc": 0.9861996263888182,
+        "accuracy": 0.9803515379786566,
+        "threshold": 0.23
+      },
+      "threat": {
+        "precision": 0.6470588235294118,
+        "recall": 0.5689655172413793,
+        "f1": 0.6055045871559633,
+        "roc_auc": 0.9799180078559511,
+        "accuracy": 0.9973006905210295,
+        "threshold": 0.07
+      },
+      "insult": {
+        "precision": 0.6806526806526807,
+        "recall": 0.7487179487179487,
+        "f1": 0.7130647130647132,
+        "roc_auc": 0.9772440551747481,
+        "accuracy": 0.970495919648462,
+        "threshold": 0.2
+      },
+      "identity_hate": {
+        "precision": 0.5051546391752577,
+        "recall": 0.4117647058823529,
+        "f1": 0.45370370370370366,
+        "roc_auc": 0.9712393084486973,
+        "accuracy": 0.9925925925925926,
+        "threshold": 0.23
+      }
+    },
+    "confusion": {
+      "toxic": [
+        14113,
+        290,
+        362,
+        1165
+      ],
+      "severe_toxic": [
+        15599,
+        168,
+        50,
+        113
+      ],
+      "obscene": [
+        14957,
+        142,
+        171,
+        660
+      ],
+      "threat": [
+        15854,
+        18,
+        25,
+        33
+      ],
+      "insult": [
+        14876,
+        274,
+        196,
+        584
+      ],
+      "identity_hate": [
+        15763,
+        48,
+        70,
+        49
+      ]
+    },
+    "support": {
+      "toxic": 1527,
+      "severe_toxic": 163,
+      "obscene": 831,
+      "threat": 58,
+      "insult": 780,
+      "identity_hate": 119
+    },
+    "n": 15930
+  },
+  "notes": "Method 1 baseline. Feature set: word 1-2 grams (TfidfVectorizer ngram_range=(1, 2)), min_df=3, sublinear_tf=True, strip_accents='unicode', lowercase=True, no cap (full vocabulary); 367,612 features on train. No character n-grams (never used). Classifier: one-vs-rest logistic regression, solver=lbfgs, max_iter=1000, tol=1e-4, C chosen by dev macro-F1 from C in [0.5, 1.0, 2.0, 4.0]; chosen C=2. Thresholds were tuned on the dev split only (src.metrics.tune_thresholds, per label, THRESHOLD_GRID); every C candidate was evaluated with its own dev-tuned thresholds. The test split was never loaded or read in --mode dev. Timings: vectorizer fit 17.1s, six-label fits C=0.5:13.1s, C=1:13.9s, C=2:15.6s, C=4:15.0s, dev scoring included; total 80.9s. No reduction was needed: the full min_df=3 word 1-2 gram vocabulary and the 4-point C grid fit comfortably inside the 15-minute budget (and the compressed artifact is well under 25 MB), so no features or candidates were dropped."
+}
