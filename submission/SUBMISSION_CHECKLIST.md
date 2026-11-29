@@ -75,7 +75,7 @@ satisfies it, and marks what is still open. Status values:
 | 4 | Rewrite the AI-drafted error explanation in `docs/errors/<name>.md` in your own words | each member | AI-DRAFT - AI-assisted stopgaps now exist (Ammar, 2026-11-29); each member must adopt or rewrite |
 | 5 | Sign the appendix (replace `Status: pending member confirmation`) | all three | Ammar signed 2026-11-29; Saleh and Mahdi pending |
 | 6 | Confirm the dataset change with the instructor (Jigsaw instead of Davidson; six labels instead of three) | Ammar | PENDING YOU - no record in the repository |
-| 7 | Build the ZIP only after 1-6 | Ammar | PENDING - ZIP not rebuilt after PR #10 and PR #11; rebuild once 3-6 are signed off |
+| 7 | Build the ZIP only after 1-6 | Ammar | DONE 2026-11-29 - rebuilt after PR #10/#11 merged: 60 files, 8.1 MB (`submission/Group10_Project.zip`). Rebuild again only if items 3-6 change |
 | 8 | Rehearse the 12-minute run-through with the speaker notes | all three | PENDING MEMBER |
 
 ## 7. Dates (brief p. 5)
