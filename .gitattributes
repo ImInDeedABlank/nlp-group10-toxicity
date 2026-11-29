@@ -1,0 +1,14 @@
+# Normalise line endings so Windows-authored files don't churn the diff.
+* text=auto eol=lf
+
+# Binary artefacts: never diff, never convert.
+*.png   binary
+*.jpg   binary
+*.npz   binary
+*.joblib binary
+*.pt    binary
+*.parquet binary
+*.pdf   binary
+
+# Notebooks: read as text, but keep them out of merge conflicts as much as possible.
+*.ipynb text eol=lf
