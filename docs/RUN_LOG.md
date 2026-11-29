@@ -20,7 +20,7 @@ was actually performed, with the commands and the observed output.
 
 ```
 git clone https://github.com/ImInDeedABlank/nlp-group10-toxicity.git <temp>
-cd <temp>            # 64 tracked files (68 at the time of this run; four builder scripts were removed later), no data/
+cd <temp>            # 63 tracked files (68 at the time of this run; builder scripts and the superseded report PDF were removed later), no data/
 ```
 
 ```
@@ -97,7 +97,7 @@ python scripts/make_notebook.py --execute
   built notebooks/Group10_NLP.ipynb: 21 cells (9 markdown, 12 code)
   executed in 5.2 s (6.41 s total); 12 code cells, execution counts 1-12, 0 error outputs
 
-ZIP rebuilt locally                    -> 58 files, 27.8 MB (no builder scripts shipped)
+ZIP rebuilt locally                    -> 55 files, 27.4 MB (confirmed/signed appendix; reviewed report in Word; document-builder scripts and superseded sources excluded)
 Word page count (ComputeStatistics)      -> report 8 pages, appendix 4 pages
 ```
 
@@ -109,7 +109,7 @@ with commits on separate days (0 of 3), work not spread over five or more days
 (1 active day), two commits dump more than 25 files or 2000 lines (`606289c`,
 `f972862`), and no `Co-authored-by` trailers.
 
-Fresh clone of the pushed `main` (temp dir, 68 tracked files at the time of this run; 64 after the builder-script cleanup, no `data/`):
+Fresh clone of the pushed `main` (temp dir, 68 tracked files at the time of this run; 63 after the builder-script and superseded-PDF cleanup, no `data/`):
 
 ```
 python tests/test_metrics.py    -> OK test_metrics
