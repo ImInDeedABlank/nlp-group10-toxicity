@@ -1,7 +1,7 @@
 {
   "run_name": "tfidf_dev",
   "method": "tfidf_logreg",
-  "created_at": "2026-11-29T15:35:36+00:00",
+  "created_at": "2026-11-29T17:43:19+00:00",
   "split": "dev",
   "n": 15930,
   "config": {
@@ -17,6 +17,12 @@
       "strip_accents": "unicode",
       "lowercase": true,
       "max_features": null
+    },
+    "classifier": {
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "random_state": 42
     },
     "max_features": null,
     "n_features": 367612,
@@ -63,7 +69,7 @@
           "insult": 0.16,
           "identity_hate": 0.09
         },
-        "fit_seconds": 13.09
+        "fit_seconds": 13.33
       },
       {
         "C": 1.0,
@@ -80,7 +86,7 @@
           "insult": 0.17,
           "identity_hate": 0.13
         },
-        "fit_seconds": 13.92
+        "fit_seconds": 13.63
       },
       {
         "C": 2.0,
@@ -97,7 +103,7 @@
           "insult": 0.2,
           "identity_hate": 0.23
         },
-        "fit_seconds": 15.56
+        "fit_seconds": 14.54
       },
       {
         "C": 4.0,
@@ -114,17 +120,17 @@
           "insult": 0.17,
           "identity_hate": 0.15
         },
-        "fit_seconds": 14.98
+        "fit_seconds": 14.47
       }
     ],
     "timings_seconds": {
-      "vectorizer_fit": 17.08,
-      "total": 80.94
+      "vectorizer_fit": 15.89,
+      "total": 77.47
     },
     "test_labels_used": false
   },
   "env": {
-    "python": "3.14.3",
+    "python": "3.12.10",
     "sklearn": "1.9.1",
     "numpy": "2.4.2",
     "pandas": "3.0.5",
@@ -243,5 +249,5 @@
     },
     "n": 15930
   },
-  "notes": "Method 1 baseline. Feature set: word 1-2 grams (TfidfVectorizer ngram_range=(1, 2)), min_df=3, sublinear_tf=True, strip_accents='unicode', lowercase=True, no cap (full vocabulary); 367,612 features on train. No character n-grams (never used). Classifier: one-vs-rest logistic regression, solver=lbfgs, max_iter=1000, tol=1e-4, C chosen by dev macro-F1 from C in [0.5, 1.0, 2.0, 4.0]; chosen C=2. Thresholds were tuned on the dev split only (src.metrics.tune_thresholds, per label, THRESHOLD_GRID); every C candidate was evaluated with its own dev-tuned thresholds. The test split was never loaded or read in --mode dev. Timings: vectorizer fit 17.1s, six-label fits C=0.5:13.1s, C=1:13.9s, C=2:15.6s, C=4:15.0s, dev scoring included; total 80.9s. No reduction was needed: the full min_df=3 word 1-2 gram vocabulary and the 4-point C grid fit comfortably inside the 15-minute budget (and the compressed artifact is well under 25 MB), so no features or candidates were dropped."
+  "notes": "Method 1 baseline. Feature set: word 1-2 grams (TfidfVectorizer ngram_range=(1, 2)), min_df=3, sublinear_tf=True, strip_accents='unicode', lowercase=True, no cap (full vocabulary); 367,612 features on train. No character n-grams (never used). Classifier: one-vs-rest logistic regression, solver=lbfgs, max_iter=1000, tol=0.0001, C chosen by dev macro-F1 from C in [0.5, 1.0, 2.0, 4.0]; chosen C=2. Thresholds were tuned on the dev split only (src.metrics.tune_thresholds, per label, THRESHOLD_GRID); every C candidate was evaluated with its own dev-tuned thresholds. The test split was never loaded or read in --mode dev. Timings: vectorizer fit 15.9s, six-label fits C=0.5:13.3s, C=1:13.6s, C=2:14.5s, C=4:14.5s, dev scoring included. Total 77.5s, inside the 15-minute budget. No reduction: full min_df vocabulary and the default 4-point C grid [0.5, 1.0, 2.0, 4.0]; no features or candidates were dropped."
 }
