@@ -201,7 +201,8 @@ never re-splits, re-shuffles or re-samples.
 - rows whose cleaned text is empty are dropped (0 in train, 0 in test)
 - rows whose cleaned text duplicates an earlier row are dropped, **keeping the first**
   (277 removed from the 159,571 official train rows; 50 removed from the 63,978 labelled test rows)
-- **case is preserved on purpose** — DistilBERT needs it; the LSTM tokenizer lower-cases later
+- **case is preserved on purpose** — DistilBERT is uncased and normalises inside its own tokenizer,
+  while the TF-IDF vectoriser folds case internally; keeping the original case makes both work
 - `raw_text` keeps the original comment, `text` is the cleaned one
 
 ### Splits and the no-leak statement

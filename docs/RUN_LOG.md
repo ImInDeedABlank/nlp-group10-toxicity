@@ -20,7 +20,7 @@ was actually performed, with the commands and the observed output.
 
 ```
 git clone https://github.com/ImInDeedABlank/nlp-group10-toxicity.git <temp>
-cd <temp>            # 50 tracked files, no data/ directory at all
+cd <temp>            # 68 tracked files, no data/ directory at all
 ```
 
 ```
@@ -81,3 +81,42 @@ the committed test probabilities with maximum absolute difference 0.0.
 - The three members must each re-run their own module on their own machine
   before the appendix sign-off; those runs are not recorded here and should be
   added as dated entries in `docs/contributions/<name>.md`.
+
+## Post-merge re-verification (2026-11-29)
+
+Re-run after PRs #10/#11 were merged and the post-merge consistency commit landed.
+
+```
+python tests/test_data.py                -> OK test_data
+python tests/test_tfidf.py               -> OK test_tfidf
+python tests/test_metrics.py             -> OK test_metrics (test macro-F1 0.583211)
+python tests/test_inference.py           -> OK test_inference
+python scripts/check_split_alignment.py  -> OK split alignment (dev 15,930, test 63,928)
+
+python scripts/make_notebook.py --execute
+  built notebooks/Group10_NLP.ipynb: 21 cells (9 markdown, 12 code)
+  executed in 5.2 s (6.41 s total); 12 code cells, execution counts 1-12, 0 error outputs
+
+python submission/build_zip.py           -> 60 files, 8.1 MB
+Word page count (ComputeStatistics)      -> report 8 pages, appendix 4 pages
+```
+
+Evidence audit (`evidence-kit/scripts/contrib_audit.py`, run on the same tree):
+**25 commits from 3 git authors** (Ammar 18, Mahdi 4, Saleh 3), **3 branches**
+(`main`, `feat/tfidf-mahdi`, `feat/data-saleh`), **2 merge commits**;
+**7 of 11 checks pass**. Failing checks: no three authors with commits on
+separate days (0 of 3), work not spread over five or more days (1 active day),
+two commits dump more than 25 files or 2000 lines (`606289c`, `f972862`), and no
+`Co-authored-by` trailers.
+
+Fresh clone of the pushed `main` (temp dir, 68 tracked files, no `data/`):
+
+```
+python tests/test_metrics.py    -> OK test_metrics
+python tests/test_tfidf.py      -> OK test_tfidf
+python tests/test_inference.py  -> OK test_inference
+python -m src.bert_frozen --npz results/predictions/final_bert.npz --out results/bert_test.json
+  matched=True, max |diff| 0.0000, dev macro-F1 0.6866
+python -m src.evaluate --tfidf results/tfidf_test.json --bert results/bert_test.json --out results/final_test.json
+  TF-IDF macro-F1 0.5521 | Frozen BERT macro-F1 0.5832 | ids identical: True | n: 63,928
+```
