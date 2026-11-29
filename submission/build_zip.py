@@ -64,7 +64,15 @@ SKIP_NAMES = {".DS_Store", "Thumbs.db"}
 SKIP_DIRS = {"__pycache__", ".git", ".ipynb_checkpoints"}
 # report.md is the long working draft with intentional placeholder markers; the
 # print source (report_print.md), the DOCX and the PDF are the submitted paths.
-SKIP_REL = {"report/report.md"}
+# The document builders are development tooling: they are kept in the repo but
+# excluded from the upload, which only needs the finished artefacts and the
+# code the notebook runs.
+SKIP_REL = {
+    "report/report.md",
+    "report/build_report_docx.py",
+    "slides/build_slides.py",
+    "submission/appendix/build_appendix_docx.py",
+}
 
 
 def iter_dir(path: Path):
