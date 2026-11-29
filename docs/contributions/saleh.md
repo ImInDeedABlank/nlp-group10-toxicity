@@ -1,4 +1,4 @@
-# Contribution journal — Saleh Alnabbat
+# Contribution journal - Saleh Alnabbat
 
 | Field | Value |
 |---|---|
@@ -7,7 +7,7 @@
 | Role | Data pipeline, splits, Try-it notebook |
 | Journal started | 2026-11-29 |
 
-## Owned paths (SPEC §4 and `.github/CODEOWNERS`)
+## Owned paths (SPEC Section 4 and `.github/CODEOWNERS`)
 
 | Path | Workstream |
 |---|---|
@@ -54,7 +54,7 @@ PR.
 
 File: [`examples/saleh.json`](../../examples/saleh.json)
 
-Write exactly **two** comments yourself — do not copy them from the Jigsaw
+Write exactly **two** comments yourself - do not copy them from the Jigsaw
 dataset, from the internet, or from a language model's output without rewriting
 them as your own test cases. For each example, label all six targets
 (`toxic`, `severe_toxic`, `obscene`, `threat`, `insult`, `identity_hate`) with
@@ -62,11 +62,11 @@ them as your own test cases. For each example, label all six targets
 you understand, not to add training data. Remove the `_todo` field when the two
 examples are in place, and set `created` to the date you wrote them.
 
-`<<TBD: two examples and their labels — Saleh>>`
+`<<TBD: two examples and their labels - Saleh>>`
 
 ## Error analysis notes
 
-Contribution to report §VI-D: data-level errors, not model-level ones.
+Contribution to report Section VI-D: data-level errors, not model-level ones.
 
 - Ambiguous or sarcastic comments where the six labels do not capture the
   intended meaning: `<<TBD: example ids from results/errors.md>>`.

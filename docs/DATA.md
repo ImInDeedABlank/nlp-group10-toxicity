@@ -1,4 +1,4 @@
-# Data card — Jigsaw toxic comment classification
+# Data card - Jigsaw toxic comment classification
 
 A short data card describing the data this repository trains and evaluates on.
 Every figure below is taken from `data/stats.json` (generated
@@ -9,7 +9,7 @@ Every figure below is taken from `data/stats.json` (generated
 > produced the frozen Method 2 probabilities on 2026-11-26. It is re-run here to
 > produce and verify the frozen parquet files, and the rules are documented in
 > full below so the reuse is auditable. The Method 2 model itself is also
-> re-scored, not retrained (see `SPEC.md` §3 and the README).
+> re-scored, not retrained (see `SPEC.md` Section 3 and the README).
 
 ## 1. Source
 
@@ -21,7 +21,7 @@ Every figure below is taken from `data/stats.json` (generated
 | File base URL | `https://huggingface.co/datasets/thesofakillers/jigsaw-toxic-comment-classification-challenge/resolve/main` (append `/train.csv`, `/test.csv` or `/test_labels.csv`) |
 | Files | `train.csv`, `test.csv`, `test_labels.csv` (the three original competition CSVs, original column names) |
 | Size on disk | 68,802,655 + 60,354,593 + 4,976,930 bytes |
-| SHA-256 | `train.csv` `bd408461…c429d`, `test.csv` `c2513ce4…86e8`, `test_labels.csv` `2a56dcbe…0f49` (full digests in `data/stats.json`) |
+| SHA-256 | `train.csv` `bd408461...c429d`, `test.csv` `c2513ce4...86e8`, `test_labels.csv` `2a56dcbe...0f49` (full digests in `data/stats.json`) |
 
 The mirror is used because it needs no Kaggle credentials and preserves the
 official semantics of `test_labels.csv`, where a row whose six labels are all
@@ -50,8 +50,8 @@ official semantics of `test_labels.csv`, where a row whose six labels are all
 | labelled test rows | 63,978 | rows kept after dropping the 89,186 unlabelled ones |
 
 Raw label counts in the official training file (before cleaning; labels overlap):
-`toxic` 15,294 · `severe_toxic` 1,595 · `obscene` 8,449 · `threat` 478 ·
-`insult` 7,877 · `identity_hate` 1,405; 16,225 comments carry at least one label.
+`toxic` 15,294 | `severe_toxic` 1,595 | `obscene` 8,449 | `threat` 478 |
+`insult` 7,877 | `identity_hate` 1,405; 16,225 comments carry at least one label.
 These counts match the proposal's Table 2 exactly (`raw.label_counts_match_table2`
 in `data/stats.json`), and the cleaned counts agree within the stated tolerance
 (`table2.all_ok = true`).
@@ -61,10 +61,10 @@ in `data/stats.json`), and the cleaned counts agree within the stated tolerance
 Applied identically to the training and test files:
 
 1. `comment_text` NaN values are filled with the empty string and cast to `str`.
-2. URLs (`http://…`, `https://…`, `www.…`) are replaced by the token
+2. URLs (`http://...`, `https://...`, `www....`) are replaced by the token
    `__url__` (space-padded).
 3. IPv4 addresses are replaced by `__ip__` only when all four octets are valid
-   (0–255), so version strings such as `1.2.3.4.5` are not clipped.
+   (0-255), so version strings such as `1.2.3.4.5` are not clipped.
 4. IPv6 candidates are parsed with Python's `ipaddress.IPv6Address` before being
    replaced by `__ip__`; this keeps clock times such as `12:34:56` and
    `user:pass` text intact.

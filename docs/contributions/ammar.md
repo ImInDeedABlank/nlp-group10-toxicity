@@ -1,4 +1,4 @@
-# Contribution journal — Ammar Bunajmah
+# Contribution journal - Ammar Bunajmah
 
 | Field | Value |
 |---|---|
@@ -7,11 +7,11 @@
 | Role | Method 2 (frozen pretrained language model), evaluation and comparison |
 | Journal started | 2026-11-29 |
 
-## Owned paths (SPEC §4 and `.github/CODEOWNERS`)
+## Owned paths (SPEC Section 4 and `.github/CODEOWNERS`)
 
 | Path | Workstream |
 |---|---|
-| `src/bert_frozen.py` | loads `results/predictions/final_bert.npz`, re-derives thresholds, scores — **no training** |
+| `src/bert_frozen.py` | loads `results/predictions/final_bert.npz`, re-derives thresholds, scores - **no training** |
 | `src/evaluate.py` | side-by-side comparison on identical test rows |
 | `scripts/error_analysis.py` | error analysis export |
 | `scripts/make_figures.py` | report/slide figures |
@@ -53,9 +53,9 @@ figures; the error analysis; reviewing a teammate's PR.
 ## Method 2 provenance (must stay attached to every result)
 
 The fine-tuned DistilBERT probabilities were produced on **2026-11-26** in the
-authors' earlier course project and are **re-scored** here from
-`results/predictions/final_bert.npz`; Method 2 is **not retrained** for this
-submission. Reference run: `distilbert-base-uncased`, 2 epochs, lr 2e-5,
+authors' earlier Deep Learning course project (ARTI502) and are **re-scored**
+here from `results/predictions/final_bert.npz`; Method 2 is **not retrained** for
+this submission. Reference run: `distilbert-base-uncased`, 2 epochs, lr 2e-5,
 batch 32, max_len 256, trained on the same 143,364-row train split. The full
 record is `results/reference/bert_run_2026-11-26.json`.
 
@@ -63,7 +63,7 @@ record is `results/reference/bert_run_2026-11-26.json`.
 
 File: [`examples/ammar.json`](../../examples/ammar.json)
 
-Write exactly **two** comments yourself — do not copy them from the Jigsaw
+Write exactly **two** comments yourself - do not copy them from the Jigsaw
 dataset, from the internet, or from a language model's output without rewriting
 them as your own test cases. For each example, label all six targets
 (`toxic`, `severe_toxic`, `obscene`, `threat`, `insult`, `identity_hate`) with
@@ -71,11 +71,11 @@ them as your own test cases. For each example, label all six targets
 you understand, not to add training data. Remove the `_todo` field when the two
 examples are in place, and set `created` to the date you wrote them.
 
-`<<TBD: two examples and their labels — Ammar>>`
+`<<TBD: two examples and their labels - Ammar>>`
 
 ## Error analysis notes
 
-Contribution to report §VI-D: comparison-level and Method 2 errors.
+Contribution to report Section VI-D: comparison-level and Method 2 errors.
 
 - Cases where Method 2 is confident but wrong (calibration vs threshold):
   `<<TBD: example ids>>`.
@@ -86,5 +86,5 @@ Contribution to report §VI-D: comparison-level and Method 2 errors.
 
 ## Evaluation artefacts to check
 
-`<<TBD: from results/final_test.json — macro-F1, subset accuracy, mean binary
+`<<TBD: from results/final_test.json - macro-F1, subset accuracy, mean binary
 accuracy, micro-F1, mean ROC-AUC, threshold comparison delta>>`

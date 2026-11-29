@@ -1,4 +1,4 @@
-# Evidence map — who can be checked for what
+# Evidence map - who can be checked for what
 
 This page answers one question for an assessor: *where can I verify each claim
 the group makes?* It is deliberately a map, not a narrative. Every row points to
@@ -19,9 +19,9 @@ Repository: <https://github.com/ImInDeedABlank/nlp-group10-toxicity>
 
 | Member | Code / tests | Branch | PR | Examples file | Error analysis |
 |---|---|---|---|---|---|
-| Saleh | `src/data.py`, `src/text.py`, `scripts/check_split_alignment.py`, `tests/test_data.py`, `src/inference.py`, `scripts/make_notebook.py`, `tests/test_inference.py` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/saleh.json`](../examples/saleh.json) | data-level note in [`docs/contributions/saleh.md`](contributions/saleh.md); export `results/errors.md` → report §VI-D |
-| Mahdi | `src/tfidf.py`, `tests/test_tfidf.py`, `results/tfidf_dev.json`, `results/tfidf_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/mahdi.json`](../examples/mahdi.json) | Method 1 note in [`docs/contributions/mahdi.md`](contributions/mahdi.md); export `results/errors.md` → report §VI-D |
-| Ammar | `src/bert_frozen.py`, `src/evaluate.py`, `scripts/error_analysis.py`, `scripts/make_figures.py`, `tests/test_metrics.py`, `results/bert_test.json`, `results/final_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/ammar.json`](../examples/ammar.json) | comparison note in [`docs/contributions/ammar.md`](contributions/ammar.md); export `results/errors.md` → report §VI-D |
+| Saleh | `src/data.py`, `src/text.py`, `scripts/check_split_alignment.py`, `tests/test_data.py`, `src/inference.py`, `scripts/make_notebook.py`, `tests/test_inference.py` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/saleh.json`](../examples/saleh.json) | data-level note in [`docs/contributions/saleh.md`](contributions/saleh.md); export `results/errors.md` -> report Section VI-D |
+| Mahdi | `src/tfidf.py`, `tests/test_tfidf.py`, `results/tfidf_dev.json`, `results/tfidf_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/mahdi.json`](../examples/mahdi.json) | Method 1 note in [`docs/contributions/mahdi.md`](contributions/mahdi.md); export `results/errors.md` -> report Section VI-D |
+| Ammar | `src/bert_frozen.py`, `src/evaluate.py`, `scripts/error_analysis.py`, `scripts/make_figures.py`, `tests/test_metrics.py`, `results/bert_test.json`, `results/final_test.json` | `<<TBD: branch>>` | `<<TBD: PR #>>` | [`examples/ammar.json`](../examples/ammar.json) | comparison note in [`docs/contributions/ammar.md`](contributions/ammar.md); export `results/errors.md` -> report Section VI-D |
 
 ### What to run
 
@@ -36,18 +36,18 @@ Repository: <https://github.com/ImInDeedABlank/nlp-group10-toxicity>
 | Method 1 tests | `python tests/test_tfidf.py` | `OK test_tfidf` |
 | Metrics/comparison tests | `python tests/test_metrics.py` | `OK test_metrics` |
 | Inference tests | `python tests/test_inference.py` | `OK test_inference` |
-| Figures | `python scripts/make_figures.py` | writes the figure files assigned in SPEC §4 |
-| Error analysis | `python scripts/error_analysis.py` | writes `results/errors.md`, cited in report §VI-D |
+| Figures | `python scripts/make_figures.py` | writes the figure files assigned in SPEC Section 4 |
+| Error analysis | `python scripts/error_analysis.py` | writes `results/errors.md`, cited in report Section VI-D |
 
 ### Claims that need a pointer before they go in the report
 
-- "Method 2 was not retrained for this submission": `SPEC.md` §3, the `notes`
+- "Method 2 was not retrained for this submission": `SPEC.md` Section 3, the `notes`
   field of `results/bert_test.json`, and the absence of any training call in
   `src/bert_frozen.py`. The provenance date (2026-11-26), model, and
   hyper-parameters are in `results/reference/bert_run_2026-11-26.json`.
-- "The data pipeline is reused from the earlier course project": the provenance
-  block in `README.md`, `docs/DATA.md` §1 and report §IV-A, plus the frozen
-  reference run's `created_at` (2026-11-26) in
+- "The data pipeline is reused from the earlier Deep Learning course project
+  (ARTI502)": the provenance block in `README.md`, `docs/DATA.md` Section 1 and report
+  Section IV-A, plus the frozen reference run's `created_at` (2026-11-26) in
   `results/reference/bert_run_2026-11-26.json`. The external earlier-project
   record still has to be filed as platform evidence: `<<date / link>>`.
 - Any score: only `results/final_test.json` (and the two method JSONs it is
@@ -62,7 +62,7 @@ is not evidence yet.
 
 | Platform | What it proves | Owner | Date / link |
 |---|---|---|---|
-| Colab revision history | notebook edit timeline and run timestamps — **only if Colab was actually used**; the frozen Method 2 reference records a Modal run on an NVIDIA A10 (`modal_mode`, `device`, `gpu` in the JSON), so do not attribute that run to Colab | `<<TBD: member>>` | `<<date / link>>` |
+| Colab revision history | notebook edit timeline and run timestamps - **only if Colab was actually used**; the frozen Method 2 reference records a Modal run on an NVIDIA A10 (`modal_mode`, `device`, `gpu` in the JSON), so do not attribute that run to Colab | `<<TBD: member>>` | `<<date / link>>` |
 | Google Docs version history | report drafting timeline and which member edited which section; export as PDF with the version history visible | `<<TBD: member>>` | `<<date / link>>` |
 | Team chat export | coordination, division of work, decisions taken between meetings; redact phone numbers before filing | `<<TBD: member>>` | `<<date / link>>` |
 | PR reviews | review ownership and technical discussion on each merged branch | `<<TBD: member>>` | `<<date / link>>` |

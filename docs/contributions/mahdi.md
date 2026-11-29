@@ -1,4 +1,4 @@
-# Contribution journal — Mahdi Alkhamis
+# Contribution journal - Mahdi Alkhamis
 
 | Field | Value |
 |---|---|
@@ -7,7 +7,7 @@
 | Role | Method 1: TF-IDF + logistic regression |
 | Journal started | 2026-11-29 |
 
-## Owned paths (SPEC §4 and `.github/CODEOWNERS`)
+## Owned paths (SPEC Section 4 and `.github/CODEOWNERS`)
 
 | Path | Workstream |
 |---|---|
@@ -51,7 +51,7 @@ teammate's PR.
 
 File: [`examples/mahdi.json`](../../examples/mahdi.json)
 
-Write exactly **two** comments yourself — do not copy them from the Jigsaw
+Write exactly **two** comments yourself - do not copy them from the Jigsaw
 dataset, from the internet, or from a language model's output without rewriting
 them as your own test cases. For each example, label all six targets
 (`toxic`, `severe_toxic`, `obscene`, `threat`, `insult`, `identity_hate`) with
@@ -59,11 +59,11 @@ them as your own test cases. For each example, label all six targets
 you understand, not to add training data. Remove the `_todo` field when the two
 examples are in place, and set `created` to the date you wrote them.
 
-`<<TBD: two examples and their labels — Mahdi>>`
+`<<TBD: two examples and their labels - Mahdi>>`
 
 ## Error analysis notes
 
-Contribution to report §VI-D: Method 1's characteristic errors.
+Contribution to report Section VI-D: Method 1's characteristic errors.
 
 - False positives on profanity without a target (the `toxic` vs `obscene`
   boundary): `<<TBD: example ids>>`.

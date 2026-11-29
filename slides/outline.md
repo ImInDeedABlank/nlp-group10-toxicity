@@ -1,6 +1,6 @@
-# Slide outline — 8 slides
+# Slide outline - 8 slides
 
-**Group 10 · Section 9MA1 · NLP course project**
+**Group 10 | Section 9MA1 | NLP course project**
 Target length: 10 minutes of speaking plus questions (about 70 seconds per
 slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 
@@ -11,9 +11,9 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 
 ---
 
-## Slide 1 — Title and the task
+## Slide 1 - Title and the task
 
-**Speaker:** Saleh Alnabbat · **Time:** 1 min
+**Speaker:** Saleh Alnabbat | **Time:** 1 min
 
 - Multi-label toxicity classification on Jigsaw Wikipedia talk comments: six
   independent labels (`toxic`, `severe_toxic`, `obscene`, `threat`, `insult`,
@@ -27,9 +27,9 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 
 ---
 
-## Slide 2 — One dataset, one canonical split
+## Slide 2 - One dataset, one canonical split
 
-**Speaker:** Saleh Alnabbat · **Time:** 1.5 min
+**Speaker:** Saleh Alnabbat | **Time:** 1.5 min
 
 - 159,571 official training comments; after cleaning 159,294 are split 90/10
   into 143,364 train and 15,930 dev, stratified on `any_toxic` with seed 42.
@@ -38,13 +38,13 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 - `scripts/check_split_alignment.py` proves the dev/test ids match the frozen
   Method 2 arrays element-for-element.
 
-**Uses:** Table 2 (split sizes), Figure 1 (pipeline), `docs/DATA.md`.
+**Uses:** Table 2 (split sizes), `docs/DATA.md`.
 
 ---
 
-## Slide 3 — Cleaning and leakage control
+## Slide 3 - Cleaning and leakage control
 
-**Speaker:** Saleh Alnabbat · **Time:** 1.5 min
+**Speaker:** Saleh Alnabbat | **Time:** 1.5 min
 
 - URLs and validated IPv4/IPv6 addresses become `__url__` / `__ip__`;
   whitespace is normalised; empty comments and within-file duplicates are
@@ -59,9 +59,9 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 
 ---
 
-## Slide 4 — Method 1: sparse lexical baseline
+## Slide 4 - Method 1: sparse lexical baseline
 
-**Speaker:** Mahdi Alkhamis · **Time:** 1.5 min
+**Speaker:** Mahdi Alkhamis | **Time:** 1.5 min
 
 - TF-IDF representation with one logistic-regression model per label: cheap,
   CPU-only, and every decision can be traced to n-grams.
@@ -75,9 +75,9 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 
 ---
 
-## Slide 5 — Method 1: dev behaviour and thresholds
+## Slide 5 - Method 1: dev behaviour and thresholds
 
-**Speaker:** Mahdi Alkhamis · **Time:** 1 min
+**Speaker:** Mahdi Alkhamis | **Time:** 1 min
 
 - Dev macro-F1 at the tuned thresholds: `<<TBD: from results/tfidf_dev.json>>`;
   the per-label thresholds themselves: `<<TBD>>`.
@@ -90,13 +90,14 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 
 ---
 
-## Slide 6 — Method 2: frozen DistilBERT, re-scored
+## Slide 6 - Method 2: frozen DistilBERT, re-scored
 
-**Speaker:** Ammar Bunajmah · **Time:** 1.5 min
+**Speaker:** Ammar Bunajmah | **Time:** 1.5 min
 
 - **Not trained for this submission.** The fine-tuned `distilbert-base-uncased`
-  probabilities were produced on **2026-11-26** in the authors' earlier course
-  project and are re-scored from `results/predictions/final_bert.npz`.
+  probabilities were produced on **2026-11-26** in the authors' earlier Deep
+  Learning course project (ARTI502) and are re-scored from
+  `results/predictions/final_bert.npz`.
 - No `Trainer`, no `model.train()`, no GPU code: `src/bert_frozen.py` loads
   arrays, re-derives the dev thresholds, checks them against the stored values
   within 0.011, and computes metrics.
@@ -104,13 +105,13 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
   not a model trained during this submission; the data pipeline is reused and
   disclosed too.
 
-**Uses:** Table 5 (reference configuration), provenance block in report §V-C.
+**Uses:** Table 5 (reference configuration), provenance block in report Section V-C.
 
 ---
 
-## Slide 7 — Head-to-head on the same 63,928 test rows
+## Slide 7 - Head-to-head on the same 63,928 test rows
 
-**Speaker:** Ammar Bunajmah · **Time:** 2 min
+**Speaker:** Ammar Bunajmah | **Time:** 2 min
 
 - Test macro-F1: Method 1 `<<TBD>>` vs. Method 2 `<<TBD>>`; subset accuracy
   `<<TBD>>` vs. `<<TBD>>`; mean binary accuracy `<<TBD>>` vs. `<<TBD>>`.
@@ -119,14 +120,14 @@ slide). Every member speaks: Saleh 3 slides, Mahdi 2, Ammar 3.
 - Interpretation guard: this is a comparison of two saved systems, not an
   architecture ablation; Method 2 was not retrained.
 
-**Uses:** Table 8 (headline results), Table 9 (per-label), Figure 3 (per-label
-F1), Figure 4 (ROC).
+**Uses:** Table 9 (headline results), Table 10 (per-label), Figure 1 (per-label
+F1), Figure 2 (ROC).
 
 ---
 
-## Slide 8 — Errors, limits, conclusion
+## Slide 8 - Errors, limits, conclusion
 
-**Speaker:** Ammar Bunajmah · **Time:** 2 min
+**Speaker:** Ammar Bunajmah | **Time:** 2 min
 
 - Dominant error categories: `<<TBD: from the error-analysis export>>`; at
   least one redacted example with gold and predicted labels.
@@ -137,8 +138,8 @@ F1), Figure 4 (ROC).
   future work is retraining under the current pipeline, calibration, uncertainty
   estimates and a targeted rare-label audit.
 
-**Uses:** Table 10 (error categories), Figure 5 (confusion matrices),
-report §VI-E and §VII.
+**Uses:** Table 11 (error categories), Figure 3 (confusion matrices),
+report Section VI-E and Section VII.
 
 ---
 
